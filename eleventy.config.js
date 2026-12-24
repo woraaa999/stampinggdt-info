@@ -99,8 +99,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ 'src/static/charts': 'charts' });
 
   eleventyConfig.addCollection('articles', (collectionApi) => {
+    const now = new Date();
     return collectionApi
       .getFilteredByGlob('src/articles/*.md')
+      .filter((a) => !a.data.pubDate || new Date(a.data.pubDate) <= now)
       .sort((a, b) => new Date(b.data.pubDate) - new Date(a.data.pubDate));
   });
 
@@ -174,6 +176,9 @@ export default function (eleventyConfig) {
   });
 
   eleventyConfig.addFilter('buildArticleJsonLd', (article, contentHtml, site, authors) => {
+    if (!article || !article.data) {
+      return '{}';
+    }
     const data = article.data;
     const author = authors[data.authorId] || authors['metrology-dfm-desk'];
     const pageUrl = `${site.origin}${article.url}`;
