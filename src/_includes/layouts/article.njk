@@ -34,7 +34,7 @@
     </section>
 
     <figure class="gdt-plate">
-      <img src="{{ chartImage }}" alt="{{ chartAlt }}" width="1200" height="675" class="skip-lazy" data-no-lazy="1" loading="eager" fetchpriority="high" decoding="sync" />
+      <img src="{{ chartImage }}" srcset="{{ chartImage | replace('.webp', '-768w.webp') }} 768w, {{ chartImage }} 1200w" sizes="(max-width: 768px) 100vw, 1200px" alt="{{ chartAlt }}" width="1200" height="675" class="skip-lazy" data-no-lazy="1" loading="eager" fetchpriority="high" decoding="sync" />
       <figcaption>{{ figcaption }}</figcaption>
     </figure>
 

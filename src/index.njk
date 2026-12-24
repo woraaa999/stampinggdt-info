@@ -24,7 +24,7 @@ permalink: /index.html
   <article class="gdt-featured-lead">
     <div class="gdt-featured-media">
       <a href="{{ lead.url }}">
-        <img src="{{ lead.data.chartImage }}" alt="{{ lead.data.chartAlt }}" width="1200" height="675" loading="eager" fetchpriority="high" decoding="sync" />
+        <img src="{{ lead.data.chartImage }}" srcset="{{ lead.data.chartImage | replace('.webp', '-768w.webp') }} 768w, {{ lead.data.chartImage }} 1200w" sizes="(max-width: 820px) 100vw, 680px" alt="{{ lead.data.chartAlt }}" width="1200" height="675" loading="eager" fetchpriority="high" decoding="sync" />
       </a>
     </div>
     <div class="gdt-featured-copy">

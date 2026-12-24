@@ -9,23 +9,37 @@ permalink: /about/index.html
 <h1 class="gdt-headline">About StampingGDT Reference</h1>
 <div class="gdt-essay">
   <p>
-    <strong>StampingGDT Reference</strong> is an independent, non-commercial metrology and sheet-metal engineering publication focused on geometric dimensioning and tolerancing (GD&amp;T), tactile and optical coordinate measuring machine (CMM) fixturing, automotive production part approval (PPAP) capability statistics, and EU RoHS/REACH material compliance declarations for progressive stamped assemblies.
+    <strong>StampingGDT Reference</strong> (<code>stampinggdt.info</code>) is an independent, non-commercial metrology and sheet-metal engineering publication focused on geometric dimensioning and tolerancing (GD&amp;T), tactile and optical coordinate measuring machine (CMM) fixturing, automotive production part approval (PPAP) capability statistics, progressive die springback control, and EU RoHS/REACH material compliance declarations for stamped assemblies.
   </p>
-  <h2>Cross-Verification &amp; Primary Standards Alignment</h2>
+  <h2>1. Bridging Stamping Print Intent &amp; Floor Metrology</h2>
   <p>
-    Every formula, datum constraint example, tolerance stack rule, and statistical capability threshold published across this encyclopedia undergoes editorial cross-verification against primary public standards and engineering handbooks before release. Core technical references are anchored to ASME Y14.5-2018 geometric dimensioning rules, ASME Y14.5.1 mathematical definitions, ASME Y14.43 gage and fixture principles, the NIST/SEMATECH e-Handbook of Statistical Methods, AIAG Statistical Process Control and PPAP Core Tools concepts, and official EUR-Lex Directives 2011/65/EU, (EU) 2015/863, and REACH Regulation (EC) No 1907/2006.
+    Stamped sheet-metal brackets, shielding frames, and battery busbars suffer from unique compliance and tolerance interactions that machined solid blocks rarely encounter. Thin walls deflect elastically under standard 0.3 N to 0.5 N tactile CMM triggers, coil yield strength drift shifts bend angles across batches, and rectangular plus-minus hole tolerances needlessly scrap good parts that would assemble effortlessly under functional Maximum Material Condition (MMC) pinning. Our encyclopedia bridges drawing intent, statistical process capability math, and repeatable shop-floor verification in one structured reference.
   </p>
+  <h2>2. Cross-Verification &amp; Primary Standards Alignment</h2>
   <p>
-    In our interactive GD&amp;T Bending Stack-Up &amp; Cpk Estimator, rounded Cpk outputs and PPAP decision states are evaluated consistently so marginal boundaries behave identically on screen and inside statistical tables, while springback K-factor bend allowance calculations remain purely client-side inside local browser memory.
+    Every geometric formula, datum constraint sequence, tolerance stack assumption, and statistical capability threshold published across this site undergoes editorial cross-verification against primary public standards and engineering handbooks before release:
   </p>
-  <h2>Non-Commercial &amp; Sponsor-Free Policy</h2>
+  <ul>
+    <li><strong>Geometric Dimensioning &amp; Gaging:</strong> Virtual condition calculations, MMC/LMC bonus tolerances, Maximum Material Boundary (MMB) datum shift, and functional go-gage sizing verified against ASME Y14.5, ASME Y14.5.1 mathematical definitions, and ASME Y14.43 gage principles.</li>
+    <li><strong>Statistical Process Control &amp; Capability:</strong> One-sided and two-sided capability indices (`Cp`, `Cpk`, `Pp`, `Ppk`), multi-cavity die stratification, Gauge R&amp;R bounds, and control charting cross-checked directly against the NIST/SEMATECH e-Handbook of Statistical Methods and AIAG Core Tools concepts.</li>
+    <li><strong>Substance &amp; Material Compliance:</strong> Homogeneous-layer threshold rules (1,000 ppm Pb/Hg/Cr6+/phthalates and 100 ppm Cd), Annex III copper-alloy exemptions, and REACH SVHC article obligations verified verbatim against official EUR-Lex texts for Directive 2011/65/EU, Delegated Directive (EU) 2015/863, and Regulation (EC) No 1907/2006.</li>
+    <li><strong>Tensile &amp; Material Testing:</strong> Coil yield scatter and springback elasticity relationships anchored to standardized tensile testing benchmarks (ASTM E8/E8M).</li>
+  </ul>
+  <h2>3. Transparent Calculator Logic &amp; Boundary Consistency</h2>
   <p>
-    StampingGDT Reference maintains strict independence from stamping contract houses, press builders, metrology software vendors, and certification registrars. No commercial sponsorships, referral commissions, vendor advertisements, or affiliate links influence article scope or technical checklists. Practicing manufacturing and quality engineers can submit standard clause updates directly to our editorial desk for documented revision review.
+    In our interactive <a href="/calculator/">GD&amp;T Bending Tolerance Stack-Up &amp; Cpk Estimator</a>, arithmetic Worst-Case, statistical Root Sum of Squares (RSS), Bender-modified 1.5x RSS, K-factor bend allowance, and normal defect PPM equations run strictly client-side inside your browser. Rounded displayed `Cpk` values and PPAP capability decision thresholds (`>= 1.67` initial capability vs. `>= 1.33` ongoing stability) evaluate consistently against rounded numbers so borderline capability studies never produce contradictory pass/fail labels.
   </p>
-  <h2>Editorial Desks &amp; Technical Scope</h2>
+  <h2>4. Non-Commercial &amp; Sponsor-Free Policy</h2>
+  <p>
+    StampingGDT Reference maintains complete editorial independence from contract stamping houses, press builders, CMM metrology vendors, plating baths, and quality certification registrars. Zero vendor sponsorships, affiliate links, paid placements, or commercial advertisements appear anywhere on the publication. We avoid unverified individual credentials or fictional laboratory claims; factual errata flagged by engineers are verified against cited standards and documented via updated UTC revision timestamps.
+  </p>
+  <h2>5. Editorial Desks &amp; Technical Scope</h2>
   <ul>
     {% for id, a in authors %}
     <li><strong>{{ a.name }}</strong> &mdash; {{ a.role }}. {{ a.scope }}</li>
     {% endfor %}
   </ul>
+  <p>
+    Explore our <a href="/privacy-policy/">zero-cookie privacy policy</a>, read our <a href="/terms/">terms of engineering reference</a>, or write to our team on the <a href="/contact/">Editorial Contact</a> page.
+  </p>
 </div>
