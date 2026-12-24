@@ -1,5 +1,56 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import markdownIt from 'markdown-it';
 import markdownItAnchor from 'markdown-it-anchor';
+
+function decodeHtmlEntities(str) {
+  return String(str || '')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&mdash;/g, '—')
+    .replace(/&ndash;/g, '–')
+    .replace(/&rarr;/g, '->')
+    .replace(/&plusmn;/g, '+/-')
+    .replace(/&middot;/g, '·');
+}
+
+function stripAndCountWords(text) {
+  const clean = decodeHtmlEntities(
+    String(text || '')
+      .replace(/<p[^>]*data-nosnippet[^>]*>.*?<\/p>/gis, ' ')
+      .replace(/<[^>]+>/g, ' ')
+  )
+    .replace(/\s+/g, ' ')
+    .trim();
+  return clean ? clean.split(' ').length : 0;
+}
+
+function computeFullArticleWords(data, contentHtml) {
+  const faqText = (data.faqs || []).map((f) => `${f.q} ${f.a}`).join(' ');
+  const citText = (data.citations || []).map((c) => `${c.code} ${c.title} ${c.publisher}`).join(' ');
+  const combined = `${data.title || ''} Metrology Brief ${data.takeaway || ''} ${data.figcaption || ''} ${contentHtml || ''} Technical FAQ ${faqText} Standards & Regulatory Citations ${citText}`;
+  return stripAndCountWords(combined);
+}
+
+function orgNode(site) {
+  return {
+    '@type': 'Organization',
+    '@id': site.orgId,
+    name: site.brand,
+    url: site.origin,
+    email: site.email,
+    description: site.tagline,
+    logo: {
+      '@type': 'ImageObject',
+      url: site.logoUrl,
+      width: 512,
+      height: 512,
+    },
+  };
+}
 
 export default function (eleventyConfig) {
   const md = markdownIt({
@@ -25,7 +76,7 @@ export default function (eleventyConfig) {
   md.renderer.rules.table_close = (tokens, idx, options, env, self) => {
     return (
       defaultTableClose(tokens, idx, options, env, self) +
-      '</div><p class="gdt-swipe-cue" data-nosnippet>Swipe horizontally to inspect full metrology table &rarr;</p>'
+      '</div><p class="gdt-swipe-cue" data-nosnippet>Drag table track horizontally for full datum columns.</p>'
     );
   };
   md.renderer.rules.th_open = (tokens, idx, options, env, self) => {
@@ -35,7 +86,6 @@ export default function (eleventyConfig) {
 
   eleventyConfig.setLibrary('md', md);
 
-  // Passthrough static assets to root and asset paths
   eleventyConfig.addPassthroughCopy({ 'src/static/favicon.svg': 'favicon.svg' });
   eleventyConfig.addPassthroughCopy({ 'src/static/favicon-32x32.png': 'favicon-32x32.png' });
   eleventyConfig.addPassthroughCopy({ 'src/static/apple-touch-icon.png': 'apple-touch-icon.png' });
@@ -54,19 +104,16 @@ export default function (eleventyConfig) {
       .sort((a, b) => new Date(b.data.pubDate) - new Date(a.data.pubDate));
   });
 
-  eleventyConfig.addFilter('wordCount', (htmlContent) => {
-    if (!htmlContent) return 0;
-    const text = String(htmlContent)
-      .replace(/<[^>]+>/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-    return text ? text.split(' ').length : 0;
+  eleventyConfig.addFilter('wordCount', (htmlContent) => stripAndCountWords(htmlContent));
+
+  eleventyConfig.addFilter('articleWordCount', (article, contentHtml) => {
+    if (!article || !article.data) return stripAndCountWords(contentHtml);
+    return computeFullArticleWords(article.data, contentHtml);
   });
 
   eleventyConfig.addFilter('plainText', (htmlContent) => {
     if (!htmlContent) return '';
-    return String(htmlContent)
-      .replace(/<[^>]+>/g, ' ')
+    return decodeHtmlEntities(String(htmlContent).replace(/<[^>]+>/g, ' '))
       .replace(/\s+/g, ' ')
       .trim();
   });
@@ -79,6 +126,11 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter('shortDate', (val) => {
     const d = new Date(val);
     return Number.isNaN(d.getTime()) ? '2026-12-24' : d.toISOString().slice(0, 10);
+  });
+
+  eleventyConfig.addFilter('dotDate', (val) => {
+    const d = new Date(val);
+    return Number.isNaN(d.getTime()) ? '2026.12.24' : d.toISOString().slice(0, 10).replace(/-/g, '.');
   });
 
   eleventyConfig.addFilter('rfc822Date', (val) => {
@@ -95,21 +147,43 @@ export default function (eleventyConfig) {
       .replace(/'/g, '&apos;');
   });
 
+  eleventyConfig.addFilter('getChartSummary', (slug) => {
+    try {
+      const fp = path.join(process.cwd(), 'data', 'charts', `${slug}.json`);
+      if (!fs.existsSync(fp)) return null;
+      const raw = JSON.parse(fs.readFileSync(fp, 'utf-8'));
+      const xs = Array.isArray(raw.x_values) ? raw.x_values : [];
+      const series = Array.isArray(raw.series) ? raw.series : [];
+      if (!xs.length || !series.length) return null;
+      const n = xs.length;
+      const idxs =
+        n <= 5
+          ? xs.map((_, i) => i)
+          : Array.from(new Set([0, Math.floor((n - 1) * 0.25), Math.floor((n - 1) * 0.5), Math.floor((n - 1) * 0.75), n - 1]));
+      return {
+        title: raw.chart_title || slug,
+        xLabel: raw.x_label || 'Parameter',
+        yLabel: raw.y_label || 'Value',
+        thresholdLabel: raw.threshold?.label || '',
+        headers: [raw.x_label || 'Point', ...series.map((s) => s.name)],
+        rows: idxs.map((idx) => [xs[idx], ...series.map((s) => (s.values?.[idx] !== undefined ? s.values[idx] : '--'))]),
+      };
+    } catch {
+      return null;
+    }
+  });
+
   eleventyConfig.addFilter('buildArticleJsonLd', (article, contentHtml, site, authors) => {
     const data = article.data;
     const author = authors[data.authorId] || authors['metrology-dfm-desk'];
     const pageUrl = `${site.origin}${article.url}`;
     const aboutUrl = `${site.origin}/about/`;
-    const words = String(contentHtml || '')
-      .replace(/<[^>]+>/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim()
-      .split(' ')
-      .filter(Boolean).length;
+    const words = computeFullArticleWords(data, contentHtml);
 
     const payload = {
       '@context': 'https://schema.org',
       '@graph': [
+        orgNode(site),
         {
           '@type': 'TechArticle',
           '@id': `${pageUrl}#article`,
@@ -126,17 +200,7 @@ export default function (eleventyConfig) {
             name: author.name,
             url: aboutUrl,
           },
-          publisher: {
-            '@type': 'Organization',
-            name: site.brand,
-            url: site.origin,
-            logo: {
-              '@type': 'ImageObject',
-              url: site.logoUrl,
-              width: 512,
-              height: 512,
-            },
-          },
+          publisher: { '@id': site.orgId },
           citation: (data.citations || []).map((c) => ({
             '@type': 'CreativeWork',
             name: c.title,
@@ -170,22 +234,43 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter('buildHomeJsonLd', (site) => {
     return JSON.stringify({
       '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      name: site.brand,
-      url: site.origin,
-      description: site.tagline,
-      publisher: {
-        '@type': 'Organization',
-        name: site.brand,
-        url: site.origin,
-        email: site.email,
-        logo: {
-          '@type': 'ImageObject',
-          url: site.logoUrl,
-          width: 512,
-          height: 512,
+      '@graph': [
+        orgNode(site),
+        {
+          '@type': 'WebSite',
+          '@id': `${site.origin}/#website`,
+          name: site.brand,
+          url: site.origin,
+          description: site.tagline,
+          inLanguage: 'en-US',
+          publisher: { '@id': site.orgId },
         },
-      },
+      ],
+    });
+  });
+
+  eleventyConfig.addFilter('buildPageJsonLd', (pageUrlPath, pageTitle, pageDesc, schemaType, site) => {
+    const fullUrl = `${site.origin}${pageUrlPath || '/'}`;
+    const typeName = schemaType || 'WebPage';
+    const node = {
+      '@type': typeName,
+      '@id': `${fullUrl}#page`,
+      url: fullUrl,
+      name: pageTitle || site.brand,
+      description: pageDesc || site.tagline,
+      inLanguage: 'en-US',
+      publisher: { '@id': site.orgId },
+    };
+    if (typeName === 'WebApplication') {
+      node.applicationCategory = 'EngineeringApplication';
+      node.operatingSystem = 'Web Browser';
+      node.offers = { '@type': 'Offer', price: '0', priceCurrency: 'USD' };
+    } else if (typeName === 'AboutPage' || typeName === 'ContactPage') {
+      node.mainEntity = { '@id': site.orgId };
+    }
+    return JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [orgNode(site), node],
     });
   });
 

@@ -73,10 +73,11 @@
     set('gdt-out-rss', '+/-' + rss.toFixed(3) + ' mm');
     set('gdt-out-brss', '+/-' + benderRss.toFixed(3) + ' mm');
     set('gdt-out-ba', ba.toFixed(3) + ' mm (Die ' + dieAngle.toFixed(1) + ' deg)');
+    const cpkRounded = Number(cpk.toFixed(2));
     set('gdt-out-cp', cp.toFixed(2));
-    set('gdt-out-cpk', cpk.toFixed(2));
+    set('gdt-out-cpk', cpkRounded.toFixed(2));
     set('gdt-out-ppm', ppm.toLocaleString('en-US') + ' PPM');
-    set('gdt-out-verdict', cpk >= 1.67 ? 'PPAP Capable (>=1.67)' : cpk >= 1.33 ? 'Ongoing Acceptable (>=1.33)' : 'Incapable (<1.33)');
+    set('gdt-out-verdict', cpkRounded >= 1.67 ? 'PPAP Capable (>=1.67)' : cpkRounded >= 1.33 ? 'Ongoing Acceptable (>=1.33)' : 'Incapable (<1.33)');
   }
 
   document.addEventListener('DOMContentLoaded', function () {

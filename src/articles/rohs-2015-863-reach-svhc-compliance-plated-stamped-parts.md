@@ -103,7 +103,7 @@ Even trace cadmium contamination inside recycled zinc anode balls can push a 10 
 </div>
 <p class="gdt-swipe-cue" data-nosnippet>Swipe horizontally to inspect full metrology table &rarr;</p>
 
-## Applying the REACH Once-An-Article Rule
+## How Do You Apply the REACH Once-An-Article Rule to Sub-Components?
 
 Under <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32006R1907" rel="noopener noreferrer">EU REACH Regulation (EC) No 1907/2006</a>, Substances of Very High Concern (SVHC) trigger Article 33 communication duties and SCIP database reporting whenever concentration exceeds 0.1 percent by weight (1,000 ppm) of any constituent article.
 
@@ -111,7 +111,7 @@ Following the European Court of Justice "once an article, always an article" rul
 
 Always map every press-fit PEM fastener, spring pin, and polymer insulator separately inside your <a href="/articles/ppap-level-3-dimensional-results-capability-cpk-1-67-target/">PPAP Level 3 material declaration tree</a> rather than declaring assembly-averaged percentages.
 
-## XRF Screening Pitfalls on Tin and Silver Platings
+## Why Do XRF Screenings Misread Tin and Silver Electroplatings?
 
 Hand-held XRF analyzers screen incoming strip and plated stampings quickly under IEC 62321-3-1, yet suffer spectral overlap artifacts. Tin and silver L-alpha emission lines sit closely adjacent to cadmium lines, generating false cadmium alerts on matte-tin plated shields unless calibrated specifically for multilayer plating stacks.
 

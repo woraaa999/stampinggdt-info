@@ -20,6 +20,8 @@ faqs:
     a: "Use Worst-Case arithmetic on safety-critical high-voltage clearances, low-volume prototype runs without SPC data, or any stack where two contributors share systematic die wear drift."
   - q: "Why does pure RSS often under-predict variation in stamped sheet metal?"
     a: "Pure RSS assumes every contributor stays centered at nominal with Cpk near 1.0 and zero mean shift; coil-to-coil yield variation shifts bend springback averages between batches unless inflated by a 1.5 Bender factor."
+  - q: "Should strip thickness tolerance be added into a 90-degree stamping height stack?"
+    a: "Always check bend-datum direction: when dimensions cross metal thickness—such as inside bend flange height—ASTM strip gauge variation adds directly into the stack loop."
 citations:
   - code: "ASME Y14.5.1"
     title: "ASME Y14.5.1 — Mathematical Definition of Dimensioning and Tolerancing Principles"
@@ -92,7 +94,7 @@ To bridge theory and shop-floor reality, automotive tooling engineers multiply p
 </div>
 <p class="gdt-swipe-cue" data-nosnippet>Swipe horizontally to inspect full metrology table &rarr;</p>
 
-## Avoiding Double-Counting Linked Bend Stations
+## How Do You Avoid Double-Counting Linked Bend Stations?
 
 Never include both an overall flange height tolerance and an intermediate flange length tolerance simultaneously in a stack loop without checking datum order. In progressive dies, piercing a mounting hole *after* bending decouples hole position from bend springback completely.
 
@@ -132,7 +134,7 @@ High-speed progressive dies running at 300 strokes per minute stabilize 15 C to 
 
 Measure first-article capability again after 30 minutes of continuous stamping rather than trusting cold five-piece morning warm-up samples. Recording both cold-start and steady-state mean values keeps Bender RSS budgets honest across multi-shift automotive runs.
 
-## Datum Choice to Minimize Stack Chain Length
+## How Does Datum Selection Minimize Tolerance Stack Chain Length?
 
 Shortening a tolerance loop physically on the engineering drawing yields far greater capability gain than tightening individual station tolerances. Anchor critical mating hole datums directly off the primary mounting flange rather than chaining across two uncoined 90-degree bends.
 

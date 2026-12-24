@@ -117,13 +117,13 @@ Cold-rolling aligns elongated metallic grains along the strip travel direction, 
 
 Whenever strip nesting allows, rotate high-precision Cpk-critical flanges 45 degrees or 90 degrees across the rolling axis ("good-way" bend). Moving from parallel to perpendicular grain orientation cuts springback variability by 0.6 to 0.9 degrees on half-hard copper alloys and stainless steels, lifting <a href="/articles/asme-y14-5-true-position-mmc-progressive-stamping-brackets/">downstream hole positional capability</a> automatically.
 
-## Press Shut-Height Sensitivity and Dynamic Deflection
+## How Do Press Shut-Height and Frame Deflection Shift Bend Angles?
 
 Coining stations demand 2.5 to 3.2 times higher instantaneous tonnage than simple wipe bending, exposing press frame deflection and bolster tilt problems. Just 0.05 mm of shut-height drift on a 110-ton mechanical C-frame press shifts heel compression depth from 35 percent down to 28 percent, allowing bend angles to creep open by 0.35 degrees.
 
 Specify four-post straight-side presses rather than open-back gap frames for coined automotive precision brackets, and mount programmable die-protection tonnage monitors on the forming bolster. Recording peak coining tonnage signatures on every stroke catches double-blank feeds or lubrication dry-out before carbide inserts chip.
 
-## Measuring Bend Angles Without Optical Glare Bias
+## How Should Optical Systems Measure Bend Angles Without Glare Bias?
 
 Standard manual protractors and bare backlit optical comparators struggle to repeat 90.0 plus-or-minus 0.5-degree bends within 0.05 degrees on shiny tin-plated or brushed stainless flanges. Specular edge reflections shift optical shadow boundaries, while hand pressure rocks short 6 mm legs.
 

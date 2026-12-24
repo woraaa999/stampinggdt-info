@@ -1,30 +1,35 @@
 {% extends "layouts/base.njk" %}
 
 {% block headextra %}
-  {% set jsonLdString = collections.articles | findBySlug(page.fileSlug) | buildArticleJsonLd(content, site, authors) %}
+  {% set currentArticle = collections.articles | findBySlug(page.fileSlug) %}
+  {% set jsonLdString = currentArticle | buildArticleJsonLd(content, site, authors) %}
   <script type="application/ld+json">{{ jsonLdString | safe }}</script>
 {% endblock %}
 
 {% block content %}
 {% set author = authors[authorId] or authors['metrology-dfm-desk'] %}
-{% set wc = content | wordCount %}
+{% set currentArticle = collections.articles | findBySlug(page.fileSlug) %}
+{% set wc = currentArticle | articleWordCount(content) %}
+{% set chartSummary = page.fileSlug | getChartSummary %}
 <article class="gdt-issue-layout">
   <div class="gdt-essay">
-    <div class="gdt-kicker-trail" data-nosnippet>
-      <a href="/">Index</a> / {{ category }}
-    </div>
+    <nav class="gdt-kicker-trail" aria-label="Breadcrumb" data-nosnippet>
+      <a href="/">Index</a>
+      <span aria-hidden="true">/</span>
+      <span>{{ title }}</span>
+    </nav>
 
     <h1 class="gdt-headline">{{ title }}</h1>
 
-    <div class="gdt-credit-bar">
-      <span>By <strong>{{ author.name }}</strong> ({{ author.role }})</span>
-      <time datetime="{{ (updatedDate or pubDate) | isoDate }}">Updated {{ (updatedDate or pubDate) | shortDate }} UTC</time>
+    <div class="gdt-credit-bar" data-nosnippet>
+      <span>Prepared by <strong>{{ author.name }}</strong> &mdash; {{ author.role }}</span>
+      <time datetime="{{ (updatedDate or pubDate) | isoDate }}">{{ (updatedDate or pubDate) | dotDate }}</time>
       <span class="gdt-pill-tag">{{ standardRef }}</span>
       <span class="gdt-pill-tag">{{ wc }} words</span>
     </div>
 
-    <section class="gdt-brief-box" aria-label="Key Engineering Takeaway">
-      <span class="gdt-brief-label">Key Engineering Takeaway</span>
+    <section class="gdt-brief-box" aria-label="Metrology Brief">
+      <span class="gdt-brief-label">Metrology Brief</span>
       <p>{{ takeaway }}</p>
     </section>
 
@@ -32,6 +37,33 @@
       <img src="{{ chartImage }}" alt="{{ chartAlt }}" width="1200" height="675" loading="eager" fetchpriority="high" decoding="sync" />
       <figcaption>{{ figcaption }}</figcaption>
     </figure>
+
+    {% if chartSummary and chartSummary.rows.length > 0 %}
+    <details class="gdt-chart-drawer" data-nosnippet>
+      <summary class="gdt-drawer-trigger">Plotted Coordinates ({{ chartSummary.yLabel }})</summary>
+      <div class="gdt-grid-scroll">
+        <table>
+          <caption>{{ chartSummary.title }}{% if chartSummary.thresholdLabel %} &mdash; {{ chartSummary.thresholdLabel }}{% endif %}</caption>
+          <thead>
+            <tr>
+              {% for h in chartSummary.headers %}
+              <th scope="col">{{ h }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in chartSummary.rows %}
+            <tr>
+              {% for cell in row %}
+              <td>{{ cell }}</td>
+              {% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </details>
+    {% endif %}
 
     {{ content | safe }}
 
@@ -55,22 +87,20 @@
 
   <aside class="gdt-margin-col" data-nosnippet>
     <div class="gdt-margin-note">
-      <h2>Editorial Desk</h2>
+      <h2>Editorial Attribution</h2>
       <p><strong>{{ author.name }}</strong><br />{{ author.role }}</p>
-      <p>{{ author.scope }}</p>
     </div>
 
     <div class="gdt-margin-note">
-      <h2>Tolerance Workbench</h2>
-      <p>Estimate Worst-Case vs RSS bending stacks, K-factor bend allowance, and Cpk/PPM yield.</p>
-      <a href="/calculator/" class="gdt-btn-primary">Open GD&amp;T Calculator</a>
+      <h2>Stack &amp; Cpk Tool</h2>
+      <a href="/calculator/" class="gdt-btn-primary">Read Brief &rarr; Calculator</a>
     </div>
 
     {% if related and related.length > 0 %}
     <div class="gdt-margin-note">
-      <h2>Related Engineering Notes</h2>
-      <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.55rem;">
-        {% for slug in related %}
+      <h2>Related Briefings</h2>
+      <ul class="gdt-margin-list">
+        {% for slug in related.slice(0, 2) %}
           {% set target = collections.articles | findBySlug(slug) %}
           {% if target %}
           <li><a href="{{ target.url }}">{{ target.data.title }}</a></li>

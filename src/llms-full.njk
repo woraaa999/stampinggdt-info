@@ -2,16 +2,16 @@
 permalink: /llms-full.txt
 eleventyExcludeFromCollections: true
 ---
-# {{ site.brand }} — Full Technical Corpus
+# {{ site.brand | safe }} — Full Technical Corpus
 Origin: {{ site.origin }}
 {% for article in collections.articles %}
-## {{ article.data.title }}
+## {{ article.data.title | safe }}
 URL: {{ site.origin }}{{ article.url }}
-Standard: {{ article.data.standardRef }}
+Standard: {{ article.data.standardRef | safe }}
 Published: {{ article.data.pubDate | isoDate }}
-Key Takeaway: {{ article.data.takeaway }}
+Key Takeaway: {{ article.data.takeaway | safe }}
 
-{{ article.templateContent | plainText }}
+{{ article.templateContent | plainText | safe }}
 
 ---
 {% endfor %}

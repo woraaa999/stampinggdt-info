@@ -22,6 +22,8 @@ faqs:
     a: "Minor 0.03 mm station offsets between Cavity 1 and Cavity 4 create a wide bimodal distribution whose overall standard deviation deflates pooled Ppk below 1.0 even when each cavity individually runs above 1.8."
   - q: "Can I submit a PPAP package if initial coplanarity Ppk scores 1.24?"
     a: "Only with an approved interim containment Control Plan—such as 100 percent automated optical flatness sorting—paired with a corrective die rework schedule committed to the OEM."
+  - q: "How is capability indexed for one-sided zero-bound limits such as stamped burr height?"
+    a: "One-sided tolerances such as maximum 0.05 mm burr height or coplanarity lack a meaningful lower limit, so compute Cpu toward the upper spec only rather than inventing a symmetric normal Cp."
 citations:
   - code: "AIAG Core Tools"
     title: "AIAG Quality Core Tools — APQP, PPAP, FMEA, MSA, and SPC"
@@ -109,13 +111,13 @@ High-volume progressive dies frequently stamp two, four, or eight parallel parts
 
 Even a 0.025 mm grind difference between Cavity 2 and Cavity 3 creates a skewed or bimodal histogram that forces pooled Ppk below 1.10. Always track and plot each die cavity independently as its own statistical stream during the 300-piece PPAP run.
 
-## Handling One-Sided Tolerances Like Coplanarity and Burr
+## How Do You Handle One-Sided Tolerances Like Coplanarity and Burr?
 
 Notice in our trial table above that frame coplanarity (0.08 mm max) scored Ppk 1.24 under standard two-sided normal formulas. One-sided tolerances bounded naturally at zero (flatness, coplanarity, concentricity, burr height) follow skewed Weibull or folded-normal distributions rather than symmetrical Gaussian bell curves.
 
 Before rejecting a die for a skewed one-sided score, verify first that CMM fixture deflection is not distorting the measurement using our <a href="/articles/cmm-datum-alignment-3-2-1-thin-wall-stamped-shield-frames/">CMM 3-2-1 thin-wall alignment guide</a>. Next, compute non-normal percentile capability (Clements method) and confirm bend stability in our <a href="/articles/progressive-die-springback-compensation-coining-bend-angle-cpk/">progressive die springback coining study</a>.
 
-## Reaction Plans When Ppk Falls Between 1.33 and 1.67
+## What Reaction Plan Applies When Ppk Falls Between 1.33 and 1.67?
 
 Whenever an initial Special Characteristic scores between 1.33 and 1.67, AIAG rules require documented containment on the Control Plan—such as 100 percent in-die optical sensor verification or increased hourly SPC sampling—until tool adjustments push Ppk comfortably past 1.67.
 

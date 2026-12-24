@@ -26,30 +26,38 @@
   <meta name="twitter:description" content="{{ description or site.tagline }}" />
   <meta name="twitter:image" content="{{ site.origin }}{{ ogImage or site.defaultOgImage }}" />
   <link rel="alternate" type="application/rss+xml" title="{{ site.brand }}" href="/rss.xml" />
-  {% block headextra %}{% endblock %}
+  {% block headextra %}
+    {% if schemaType %}
+      {% set autoJsonLd = page.url | buildPageJsonLd(seoTitle or title, description, schemaType, site) %}
+      <script type="application/ld+json">{{ autoJsonLd | safe }}</script>
+    {% endif %}
+  {% endblock %}
 </head>
 <body class="gdt-page">
   <header class="gdt-nav-strip" data-nosnippet>
-    <div class="gdt-frame gdt-nav-inner">
-      <a href="/" class="gdt-masthead">
-        <img src="/favicon.svg" alt="" width="24" height="24" />
-        <span>{{ site.shortBrand }}</span>
-      </a>
-      <nav class="gdt-menu-line" aria-label="Editorial navigation">
+    <div class="gdt-frame">
+      <div class="gdt-masthead-top">
+        <a href="/" class="gdt-masthead">
+          <img src="/favicon.svg" alt="" width="24" height="24" />
+          <span>{{ site.shortBrand }}</span>
+        </a>
+        <span class="gdt-masthead-desk">Metrological Reference &middot; Die Stack-Up &amp; Compliance</span>
+        <details class="gdt-mob-nav">
+          <summary class="gdt-mob-trigger" aria-label="Toggle editorial menu">Index</summary>
+          <nav class="gdt-mob-panel" aria-label="Mobile navigation">
+            <a href="/">Articles</a>
+            <a href="/calculator/">Stack &amp; Cpk</a>
+            <a href="/about/">About</a>
+            <a href="/contact/">Contact</a>
+          </nav>
+        </details>
+      </div>
+      <nav class="gdt-masthead-bar" aria-label="Editorial navigation">
         <a href="/" class="gdt-menu-link">Articles</a>
         <a href="/calculator/" class="gdt-menu-link">Stack &amp; Cpk</a>
         <a href="/about/" class="gdt-menu-link">About</a>
         <a href="/contact/" class="gdt-menu-link">Contact</a>
       </nav>
-      <details class="gdt-mob-nav">
-        <summary class="gdt-mob-trigger" aria-label="Toggle editorial menu">Index</summary>
-        <nav class="gdt-mob-panel" aria-label="Mobile navigation">
-          <a href="/">Articles</a>
-          <a href="/calculator/">Stack &amp; Cpk</a>
-          <a href="/about/">About</a>
-          <a href="/contact/">Contact</a>
-        </nav>
-      </details>
     </div>
   </header>
 
@@ -63,7 +71,7 @@
     <div class="gdt-frame gdt-colophon-row">
       <div>
         <strong>{{ site.brand }}</strong> &mdash; {{ site.tagline }}<br />
-        <span>Editorial correspondence: <a href="mailto:{{ site.email }}">{{ site.email }}</a></span>
+        <span>Editorial correspondence: <a class="gdt-colophon-mail" href="mailto:{{ site.email }}">{{ site.email }}</a></span>
       </div>
       <ul class="gdt-colophon-links">
         <li><a href="/">Index</a></li>

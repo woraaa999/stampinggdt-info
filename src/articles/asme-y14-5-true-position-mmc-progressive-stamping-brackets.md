@@ -22,6 +22,10 @@ faqs:
     a: "Regardless of Feature Size locks positional tolerance at 0.25 mm across every part, forcing operators to scrap brackets that would still assemble effortlessly over an M6 stud."
   - q: "How is a functional go-gage pin sized under ASME Y14.43?"
     a: "The fixed gage pin diameter equals the hole virtual condition—6.42 mm MMC minus 0.25 mm positional tolerance, giving 6.17 mm before applying 5 percent gage wear allowance."
+  - q: "Does datum feature shift (MMB) apply automatically when datum B has an MMC modifier?"
+    a: "Yes; when secondary or tertiary circular datums carry the (M) Maximum Material Boundary modifier, datum displacement bonus permits the entire hole pattern to translate and rotate collectively relative to the gage pin."
+  - q: "When must RFS replace MMC on high-speed stamped connector frames?"
+    a: "Specify Regardless of Feature Size whenever threaded self-clinching nuts, press-fit pins, or optical centering dowels require uniform radial alignment regardless of hole diameter growth."
 citations:
   - code: "ASME Y14.5"
     title: "ASME Y14.5 — Dimensioning and Tolerancing"
@@ -115,13 +119,13 @@ If the stamped bracket drops cleanly onto datum A, registers against datum B, an
 
 Remember that attribute check fixtures validate pass/fail acceptance only. During launch qualification, CMM variable data remains mandatory as explained in our <a href="/articles/ppap-level-3-dimensional-results-capability-cpk-1-67-target/">PPAP Level 3 Cpk 1.67 capability guide</a> and <a href="/articles/cmm-datum-alignment-3-2-1-thin-wall-stamped-shield-frames/">CMM 3-2-1 datum alignment tutorial</a>.
 
-## Accounting for Rollover When Sizing Pierced Holes on CMMs
+## How Do You Account for Die Rollover When Sizing Pierced Holes?
 
 Stamped sheet-metal holes are never pure cylinders; punch entry forms a rounded rollover zone followed by a smooth burnished shear land and a torn fracture cone. Measuring an MMC hole across the fracture cone exaggerates diameter artificially and grants false bonus tolerance.
 
 Program tactile CMM routines to probe a circle strictly inside the burnished cylindrical band (typically 15 percent to 35 percent below the punch entry face) using maximum inscribed circle fitting. Maximum inscribed evaluation reflects the true mating pin envelope that an M6 bolt encounters during assembly.
 
-## When Never to Apply MMC Modifiers
+## When Should Engineers Never Apply MMC Modifiers?
 
 Never attach an MMC modifier to threaded extruded holes, press-fit bearing bores, or tight dowel locator holes where radial play destroys alignment. Keep dowel locators and datum features at Regardless of Feature Size (RFS) or pair them with <a href="/articles/rss-vs-worst-case-bending-tolerance-stackup-sheet-metal/">statistical bending stack-up budgets</a> to hold assembly clearances tight.
 
@@ -139,7 +143,7 @@ Standard flat true position evaluates hole axis wander only across the 0.8 mm or
 
 Specify the ASME Y14.5 Projected Tolerance Zone modifier (P) with the maximum mating plate thickness (for example, P12) right inside the feature control frame. Adding (P) forces inspection fixtures and CMM cylinders to evaluate axis straightness across the full projected bolt engagement zone.
 
-## Punch Wear Progression and Die Maintenance Triggers
+## How Do Punch Wear and Maintenance Intervals Track With MMC?
 
 Track hole diameter and positional scatter together on X-bar and R charts across stamping shifts. As carbide pierce punches wear downward by 0.02 mm to 0.04 mm over 250,000 strokes, hole size drifts slowly from nominal toward MMC, reducing available bonus tolerance until positional margin tightens and triggers scheduled punch regrinding.
 

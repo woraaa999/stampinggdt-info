@@ -20,10 +20,6 @@ faqs:
     a: "Standard 0.3 N to 0.5 N tactile CMM trigger forces deflect cantilevered thin-wall sheet spans elastically before the probe registers contact, recording part deflection as flatness error."
   - q: "When should restrained-state AVG clamping replace free-state CMM inspection?"
     a: "Apply ASME Y14.5 restrained-state notes only when the mating PCB solder paste or screw assembly pulls the flexible frame flat under normal mounting load; specify exact clamp torque and sequence."
-  - q: "How many hits define a stable 3-2-1 alignment on a stamped frame?"
-    a: "Use at least four to six points on primary datum A rather than three minimum hits so local stamping burrs do not tilt the entire coordinate system."
-  - q: "Why do optical vision CMMs sometimes misread stamped shiny tin edges?"
-    a: "Specular glare off flow-brightened tin shifts threshold edge detection by 0.02 mm to 0.04 mm unless coaxial ring illumination is calibrated against a dark matte stage."
 citations:
   - code: "NIST Dimensional Metrology"
     title: "NIST Dimensional Metrology Group — CMM and Length Measurement Standards"
@@ -46,7 +42,7 @@ In accordance with <a href="https://www.nist.gov/pml/sensor-science/dimensional-
 
 That uncompensated elastic deflection masquerades as 0.14 mm warpage on a 0.08 mm coplanarity tolerance print, triggering false containment holds across entire production coils.
 
-## Building a Repeatable 3-2-1 Datum Alignment
+## How Do You Build a Repeatable 3-2-1 Datum Alignment?
 
 Classical 3-2-1 alignment locks six degrees of spatial freedom: three points establish the primary datum plane (Z-translation and two rotations), two points lock the secondary edge axis (Y-translation and in-plane rotation), and one point sets the tertiary X-origin.
 
@@ -125,7 +121,7 @@ Probing formed angled flanges at 15 degrees off axis without computing proper su
 
 Qualify every ruby probe tip against a certified 25 mm ceramic reference sphere per <a href="https://www.itl.nist.gov/div898/handbook/mpc/section3/mpc3.htm" rel="noopener noreferrer">NIST artifact calibration guidelines</a> before starting PPAP runs. Star-stylus probe extensions longer than 50 mm amplify kinematic lobing errors past 4 um, which consumes half the budget of a tight 0.05 mm profile tolerance.
 
-## Thermal Expansion Compensation at 23 C vs 20 C
+## How Should Thermal Expansion Be Compensated at 23 C vs 20 C?
 
 Dimensional prints reference 20.0 C standard metrology temperature, yet many factory floor CMM enclosures operate between 22 C and 24 C. On a 250 mm aluminum stamped busbar carrier expanding at 23.1 ppm/K, a 3 C shop shift grows part length by 17 um relative to 11.5 ppm/K steel scales.
 

@@ -1,6 +1,7 @@
 ---
 layout: layouts/base.njk
 seoTitle: "StampingGDT: Stamping GD&T, CMM & PPAP Reference"
+description: "Engineering encyclopedia covering ASME Y14.5 stamping tolerances, CMM 3-2-1 datum alignment, PPAP capability, and EU RoHS/REACH declarations."
 permalink: /index.html
 ---
 {% block headextra %}
@@ -9,29 +10,50 @@ permalink: /index.html
 {% endblock %}
 
 <section class="gdt-lead-banner">
-  <div><span class="gdt-pill-tag">Stamping GD&amp;T &middot; CMM Metrology &middot; PPAP</span></div>
-  <h1 class="gdt-headline">Precision Stamping Tolerance Stacks, CMM Alignment &amp; Quality Compliance</h1>
+  <h1 class="gdt-headline">Precision Stamping GD&amp;T, CMM &amp; PPAP Reference</h1>
   <p class="gdt-deck">
-    Engineering briefings covering ASME Y14.5 true position and bonus tolerance, bending stack-up math, 3-2-1 CMM datum simulation, PPAP capability studies, and EU RoHS/REACH declarations.
+    Engineering briefings on ASME Y14.5 true position, statistical bending stacks, thin-wall CMM datum routines, PPAP Cpk validation, and RoHS/REACH compliance, paired with our <a href="/calculator/">interactive stack &amp; Cpk estimator</a>.
   </p>
-  <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1rem;">
-    <a href="/calculator/" class="gdt-btn-primary">Open GD&amp;T &amp; Cpk Estimator</a>
-    <a href="/about/" class="gdt-btn-primary gdt-btn-outline">Editorial Scope</a>
-  </div>
 </section>
 
 <section aria-labelledby="gdt-articles-heading">
-  <h2 id="gdt-articles-heading">Technical Encyclopedia Entries</h2>
-  <div class="gdt-index-list">
-    {% for item in collections.articles %}
-    <article class="gdt-issue-card">
-      <div>
-        <div><span class="gdt-pill-tag">{{ item.data.standardRef }}</span></div>
-        <h3><a href="{{ item.url }}">{{ item.data.title }}</a></h3>
-        <p>{{ item.data.description }}</p>
+  <h2 id="gdt-articles-heading" class="gdt-section-kicker">Featured &amp; Archived Briefings</h2>
+
+  {% set lead = collections.articles[0] %}
+  {% if lead %}
+  <article class="gdt-featured-lead">
+    <div class="gdt-featured-media">
+      <a href="{{ lead.url }}">
+        <img src="{{ lead.data.chartImage }}" alt="{{ lead.data.chartAlt }}" width="1200" height="675" loading="eager" fetchpriority="high" decoding="sync" />
+      </a>
+    </div>
+    <div class="gdt-featured-copy">
+      <div class="gdt-meta-pair">
+        <span class="gdt-pill-tag">{{ lead.data.standardRef }}</span>
+        <time class="gdt-dot-date" datetime="{{ lead.data.pubDate | isoDate }}">{{ lead.data.pubDate | dotDate }}</time>
       </div>
-      <a href="{{ item.url }}" class="gdt-btn-primary">Inspect Specification</a>
-    </article>
+      <h3><a href="{{ lead.url }}">{{ lead.data.title }}</a></h3>
+      <p>{{ lead.data.description }}</p>
+      <a href="{{ lead.url }}" class="gdt-btn-primary">Read Brief</a>
+    </div>
+  </article>
+  {% endif %}
+
+  <div class="gdt-secondary-grid">
+    {% for item in collections.articles %}
+      {% if loop.index0 > 0 %}
+      <article class="gdt-issue-card">
+        <div>
+          <div class="gdt-meta-pair">
+            <span class="gdt-pill-tag">{{ item.data.standardRef }}</span>
+            <time class="gdt-dot-date" datetime="{{ item.data.pubDate | isoDate }}">{{ item.data.pubDate | dotDate }}</time>
+          </div>
+          <h3><a href="{{ item.url }}">{{ item.data.title }}</a></h3>
+          <p>{{ item.data.description }}</p>
+        </div>
+        <a href="{{ item.url }}" class="gdt-btn-primary gdt-btn-outline">Read Brief</a>
+      </article>
+      {% endif %}
     {% endfor %}
   </div>
 </section>
