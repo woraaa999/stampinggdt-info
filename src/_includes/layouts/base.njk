@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% if title %}{{ title }} | {{ site.shortBrand }}{% else %}{{ site.brand }} | Precision Stamping GD&amp;T &amp; CMM Metrology{% endif %}</title>
+  <meta name="description" content="{{ description or site.tagline }}" />
+  <link rel="canonical" href="{{ site.origin }}{{ page.url }}" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+  <link rel="stylesheet" href="/css/gdt-editorial.css" />
+  <meta property="og:site_name" content="{{ site.brand }}" />
+  <meta property="og:type" content="{{ ogType or 'website' }}" />
+  <meta property="og:title" content="{{ title or site.brand }}" />
+  <meta property="og:description" content="{{ description or site.tagline }}" />
+  <meta property="og:url" content="{{ site.origin }}{{ page.url }}" />
+  <meta property="og:image" content="{{ site.origin }}{{ ogImage or site.defaultOgImage }}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ title or site.brand }}" />
+  <meta name="twitter:description" content="{{ description or site.tagline }}" />
+  <meta name="twitter:image" content="{{ site.origin }}{{ ogImage or site.defaultOgImage }}" />
+  <link rel="alternate" type="application/rss+xml" title="{{ site.brand }}" href="/rss.xml" />
+  {% if jsonLdHtml %}
+  <script type="application/ld+json">{{ jsonLdHtml | safe }}</script>
+  {% endif %}
+  {% block headextra %}{% endblock %}
+</head>
+<body class="gdt-page">
+  <header class="gdt-nav-strip" data-nosnippet>
+    <div class="gdt-frame gdt-nav-inner">
+      <a href="/" class="gdt-masthead">
+        <img src="/favicon.svg" alt="" width="24" height="24" />
+        <span>{{ site.shortBrand }}</span>
+      </a>
+      <nav class="gdt-menu-line" aria-label="Editorial navigation">
+        <a href="/" class="gdt-menu-link">Articles</a>
+        <a href="/calculator/" class="gdt-menu-link">Stack &amp; Cpk</a>
+        <a href="/about/" class="gdt-menu-link">About</a>
+        <a href="/contact/" class="gdt-menu-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="gdt-content-zone">
+    <div class="gdt-frame">
+      {% block content %}{{ content | safe }}{% endblock %}
+    </div>
+  </main>
+
+  <footer class="gdt-colophon" data-nosnippet>
+    <div class="gdt-frame gdt-colophon-row">
+      <div>
+        <strong>{{ site.brand }}</strong> &mdash; {{ site.tagline }}<br />
+        <span>Editorial correspondence: <a href="mailto:{{ site.email }}">{{ site.email }}</a></span>
+      </div>
+      <ul class="gdt-colophon-links">
+        <li><a href="/">Index</a></li>
+        <li><a href="/calculator/">GD&amp;T &amp; Cpk Calculator</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/privacy-policy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/llms.txt">llms.txt</a></li>
+        <li><a href="/rss.xml">RSS</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

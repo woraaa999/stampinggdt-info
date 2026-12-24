@@ -1,0 +1,21 @@
+---
+layout: layouts/base.njk
+title: About StampingGDT Reference
+description: Editorial standards, metrology scope, and contributor credentials for StampingGDT Reference.
+permalink: /about/index.html
+---
+<h1 class="gdt-headline">About StampingGDT Reference</h1>
+<div class="gdt-essay">
+  <p>
+    StampingGDT Reference is an independent engineering encyclopedia dedicated to geometric dimensioning and tolerancing (GD&amp;T), coordinate measuring machine (CMM) inspection routines, automotive PPAP quality systems, and RoHS/REACH substance compliance for stamped metal components.
+  </p>
+  <p>
+    Every technical article references authoritative public frameworks including ASME Y14.5, ASME Y14.5.1, ASME Y14.43, the NIST/SEMATECH Engineering Statistics Handbook, AIAG Core Tools, and official EUR-Lex directives.
+  </p>
+  <h2>Editorial Contributors</h2>
+  <ul>
+    {% for id, a in authors %}
+    <li><strong>{{ a.name }}</strong> &mdash; {{ a.role }}. {{ a.credentials }}. {{ a.bio }}</li>
+    {% endfor %}
+  </ul>
+</div>

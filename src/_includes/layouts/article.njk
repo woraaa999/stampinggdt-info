@@ -1,0 +1,84 @@
+{% extends "layouts/base.njk" %}
+
+{% block headextra %}
+  {% set jsonLdString = collections.articles | findBySlug(page.fileSlug) | buildArticleJsonLd(content, site, authors) %}
+  <script type="application/ld+json">{{ jsonLdString | safe }}</script>
+{% endblock %}
+
+{% block content %}
+{% set author = authors[authorId] or authors['hannah-mercer'] %}
+{% set wc = content | wordCount %}
+<article class="gdt-issue-layout">
+  <div class="gdt-essay">
+    <div class="gdt-kicker-trail" data-nosnippet>
+      <a href="/">Index</a> / {{ category }}
+    </div>
+
+    <h1 class="gdt-headline">{{ title }}</h1>
+
+    <div class="gdt-credit-bar">
+      <span>By <strong>{{ author.name }}</strong> ({{ author.role }})</span>
+      <time datetime="{{ pubDate | isoDate }}">{{ pubDate | shortDate }} UTC</time>
+      <span class="gdt-pill-tag">{{ standardRef }}</span>
+      <span class="gdt-pill-tag">{{ wc }} words</span>
+    </div>
+
+    <section class="gdt-brief-box" aria-label="Key Engineering Takeaway">
+      <span class="gdt-brief-label">Key Engineering Takeaway</span>
+      <p>{{ takeaway }}</p>
+    </section>
+
+    <figure class="gdt-plate">
+      <img src="{{ chartImage }}" alt="{{ chartAlt }}" width="1200" height="675" loading="eager" fetchpriority="high" decoding="sync" />
+      <figcaption>{{ figcaption }}</figcaption>
+    </figure>
+
+    {{ content | safe }}
+
+    <h2>Technical FAQ</h2>
+    <div class="gdt-faq-grid">
+      {% for faq in faqs %}
+      <div class="gdt-faq-row">
+        <h3>{{ faq.q }}</h3>
+        <p>{{ faq.a }}</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <h2>Standards &amp; Regulatory Citations</h2>
+    <ul>
+      {% for c in citations %}
+      <li><a href="{{ c.url }}" rel="noopener noreferrer">{{ c.code }} &mdash; {{ c.title }}</a> ({{ c.publisher }})</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <aside class="gdt-margin-col" data-nosnippet>
+    <div class="gdt-margin-note">
+      <h2>Author Credentials</h2>
+      <p><strong>{{ author.name }}</strong><br />{{ author.role }}</p>
+      <p>{{ author.credentials }}</p>
+    </div>
+
+    <div class="gdt-margin-note">
+      <h2>Tolerance Workbench</h2>
+      <p>Estimate Worst-Case vs RSS bending stacks, K-factor bend allowance, and Cpk/PPM yield.</p>
+      <a href="/calculator/" class="gdt-btn-primary">Open GD&amp;T Calculator</a>
+    </div>
+
+    {% if related and related.length > 0 %}
+    <div class="gdt-margin-note">
+      <h2>Related Engineering Notes</h2>
+      <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.55rem;">
+        {% for slug in related %}
+          {% set target = collections.articles | findBySlug(slug) %}
+          {% if target %}
+          <li><a href="{{ target.url }}">{{ target.data.title }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </aside>
+</article>
+{% endblock %}

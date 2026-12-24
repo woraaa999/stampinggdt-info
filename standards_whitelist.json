@@ -1,0 +1,90 @@
+{
+  "site": "stampinggdt.info",
+  "verified_date": "2026-12-24",
+  "standards": [
+    {
+      "code": "ASME Y14.5",
+      "title": "ASME Y14.5 — Dimensioning and Tolerancing",
+      "publisher": "ASME",
+      "url": "https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-tolerancing"
+    },
+    {
+      "code": "ASME Y14.5.1",
+      "title": "ASME Y14.5.1 — Mathematical Definition of Dimensioning and Tolerancing Principles",
+      "publisher": "ASME",
+      "url": "https://www.asme.org/codes-standards/find-codes-standards/y14-5-1-mathematical-definition-dimensioning-tolerancing-principles"
+    },
+    {
+      "code": "ASME Y14.43",
+      "title": "ASME Y14.43 — Dimensioning and Tolerancing Principles for Gages and Fixtures",
+      "publisher": "ASME",
+      "url": "https://www.asme.org/codes-standards/find-codes-standards/y14-43-dimensioning-tolerancing-principles-gages-fixtures"
+    },
+    {
+      "code": "NIST Process Capability",
+      "title": "NIST/SEMATECH Engineering Statistics Handbook — Process Capability (Cp, Cpk)",
+      "publisher": "NIST",
+      "url": "https://www.itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm"
+    },
+    {
+      "code": "NIST Gage Variability",
+      "title": "NIST/SEMATECH — Short-Term Variability and Repeatability Control",
+      "publisher": "NIST",
+      "url": "https://www.itl.nist.gov/div898/handbook/mpc/section2/mpc23.htm"
+    },
+    {
+      "code": "NIST Artifact Calibration",
+      "title": "NIST/SEMATECH — Metrology Artifact Calibration and Uncertainty",
+      "publisher": "NIST",
+      "url": "https://www.itl.nist.gov/div898/handbook/mpc/section3/mpc3.htm"
+    },
+    {
+      "code": "NIST Control Charts",
+      "title": "NIST/SEMATECH — Univariate and Multivariate Control Charts",
+      "publisher": "NIST",
+      "url": "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc3.htm"
+    },
+    {
+      "code": "NIST Dimensional Metrology",
+      "title": "NIST Dimensional Metrology Group — CMM and Length Measurement Standards",
+      "publisher": "NIST",
+      "url": "https://www.nist.gov/pml/sensor-science/dimensional-metrology"
+    },
+    {
+      "code": "AIAG Core Tools",
+      "title": "AIAG Quality Core Tools — APQP, PPAP, FMEA, MSA, and SPC",
+      "publisher": "AIAG",
+      "url": "https://www.aiag.org/expertise-areas/quality/quality-core-tools"
+    },
+    {
+      "code": "Regulation (EC) 1907/2006",
+      "title": "EU REACH Regulation (EC) No 1907/2006",
+      "publisher": "EUR-Lex",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32006R1907"
+    },
+    {
+      "code": "Directive 2011/65/EU",
+      "title": "EU RoHS 2 Directive 2011/65/EU",
+      "publisher": "EUR-Lex",
+      "url": "https://eur-lex.europa.eu/eli/dir/2011/65/oj"
+    },
+    {
+      "code": "Directive (EU) 2015/863",
+      "title": "EU RoHS 3 Delegated Directive (EU) 2015/863 — Phthalates Restriction",
+      "publisher": "EUR-Lex",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32015L0863"
+    },
+    {
+      "code": "EC RoHS Policy",
+      "title": "European Commission RoHS Directive Overview",
+      "publisher": "European Commission",
+      "url": "https://environment.ec.europa.eu/topics/waste-and-recycling/rohs-directive_en"
+    },
+    {
+      "code": "ASTM E8/E8M-24",
+      "title": "ASTM E8/E8M-24 — Tension Testing of Metallic Materials",
+      "publisher": "ASTM International",
+      "url": "https://store.astm.org/e0008_e0008m-24.html"
+    }
+  ]
+}

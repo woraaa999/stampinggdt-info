@@ -1,0 +1,28 @@
+---
+layout: layouts/base.njk
+title: Contact Editorial Desk
+description: Contact the StampingGDT Reference editorial desk for metrology errata or standards updates.
+permalink: /contact/index.html
+---
+<h1 class="gdt-headline">Contact the Editorial Desk</h1>
+<div class="gdt-essay">
+  <p>
+    Submit technical corrections, ASME/NIST cross-reference questions, or compliance updates to <a href="mailto:{{ site.email }}">{{ site.email }}</a>.
+  </p>
+</div>
+
+<form class="gdt-workbench" action="mailto:{{ site.email }}" method="post" enctype="text/plain" data-nosnippet style="max-width:560px;">
+  <div class="gdt-input-unit" style="margin-bottom:0.85rem;">
+    <label for="gdt-c-name">Engineer Name</label>
+    <input id="gdt-c-name" name="name" type="text" required />
+  </div>
+  <div class="gdt-input-unit" style="margin-bottom:0.85rem;">
+    <label for="gdt-c-email">Work Email</label>
+    <input id="gdt-c-email" name="email" type="email" required />
+  </div>
+  <div class="gdt-input-unit" style="margin-bottom:0.95rem;">
+    <label for="gdt-c-msg">Technical Inquiry</label>
+    <textarea id="gdt-c-msg" name="message" rows="4" required></textarea>
+  </div>
+  <button type="submit" class="gdt-btn-primary">Open Mail Client</button>
+</form>

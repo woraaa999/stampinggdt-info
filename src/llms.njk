@@ -1,0 +1,18 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# {{ site.brand }}
+
+> {{ site.tagline }}
+
+## Core Pages
+- [Home]({{ site.origin }}/): Stamping GD&T, CMM alignment, and compliance index
+- [GD&T & Cpk Calculator]({{ site.origin }}/calculator/): Interactive tolerance stack-up and Cpk/PPM yield tool
+- [About]({{ site.origin }}/about/): Editorial methodology and contributor profiles
+- [Contact]({{ site.origin }}/contact/): Editorial desk ({{ site.email }})
+
+## Technical Encyclopedia Entries
+{%- for article in collections.articles %}
+- [{{ article.data.title }}]({{ site.origin }}{{ article.url }}): {{ article.data.standardRef }} — {{ article.data.description }}
+{%- endfor %}

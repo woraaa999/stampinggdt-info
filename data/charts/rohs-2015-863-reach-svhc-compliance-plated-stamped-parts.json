@@ -1,0 +1,15 @@
+{
+  "chart_type": "bar",
+  "chart_title": "XRF vs ICP-OES Substance Screening Thresholds (RoHS 2015/863 & REACH)",
+  "article_title": "RoHS 2015/863 and REACH SVHC Compliance for Plated Stamped Parts",
+  "standard_ref": "Directive 2011/65/EU / REACH",
+  "og_metric": "1,000 ppm vs 100 ppm Limits",
+  "x_label": "Regulated Substance Group",
+  "y_label": "Regulatory Threshold (ppm / wt%)",
+  "x_values": ["Lead (Pb) RoHS Base", "Cadmium (Cd) RoHS", "Cr6+ Passivation", "DEHP/BBP/DBP/DIBP", "REACH SVHC Article"],
+  "series": [
+    {"name": "Maximum Legal Threshold (ppm)", "values": [1000, 100, 1000, 1000, 1000]},
+    {"name": "Internal XRF Retest Trigger (ppm)", "values": [700, 70, 500, 500, 700]}
+  ],
+  "figcaption": "Homogeneous material thresholds under EU RoHS 2011/65/EU and 2015/863 alongside REACH 0.1 wt% (1,000 ppm) SVHC limits and internal XRF laboratory screening action triggers."
+}

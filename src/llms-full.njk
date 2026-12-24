@@ -1,0 +1,17 @@
+---
+permalink: /llms-full.txt
+eleventyExcludeFromCollections: true
+---
+# {{ site.brand }} — Full Technical Corpus
+Origin: {{ site.origin }}
+{% for article in collections.articles %}
+## {{ article.data.title }}
+URL: {{ site.origin }}{{ article.url }}
+Standard: {{ article.data.standardRef }}
+Published: {{ article.data.pubDate | isoDate }}
+Key Takeaway: {{ article.data.takeaway }}
+
+{{ article.templateContent | plainText }}
+
+---
+{% endfor %}

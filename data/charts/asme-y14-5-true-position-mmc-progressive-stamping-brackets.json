@@ -1,0 +1,17 @@
+{
+  "chart_type": "line",
+  "chart_title": "Total Positional Tolerance Zone Growth via MMC Bonus (0.25 MMC Base)",
+  "article_title": "ASME Y14.5 True Position and MMC for Stamped Mounting Brackets",
+  "standard_ref": "ASME Y14.5 / ASME Y14.43",
+  "og_metric": "0.41 mm Zone at LMC (+0.16 Bonus)",
+  "x_label": "Measured Stamped Hole Diameter (mm)",
+  "y_label": "Allowable True Position Zone (mm)",
+  "x_log": false,
+  "x_values": [6.42, 6.46, 6.50, 6.54, 6.58],
+  "threshold": {"value": 0.25, "label": "RFS / MMC Base Tolerance (0.25 mm)"},
+  "series": [
+    {"name": "MMC Position (Base 0.25 + Bonus)", "values": [0.25, 0.29, 0.33, 0.37, 0.41]},
+    {"name": "RFS Position (No Bonus Allowance)", "values": [0.25, 0.25, 0.25, 0.25, 0.25]}
+  ],
+  "figcaption": "Allowable diametral true-position tolerance zone for a 6.50 +/-0.08 mm pierced bracket hole, illustrating 0.16 mm bonus growth from MMC (6.42 mm) to LMC (6.58 mm) while holding 6.17 mm virtual condition."
+}

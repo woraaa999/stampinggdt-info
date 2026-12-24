@@ -1,0 +1,23 @@
+{
+  "hannah-mercer": {
+    "id": "hannah-mercer",
+    "name": "Hannah Mercer",
+    "role": "Senior CMM Metrologist",
+    "credentials": "ASQ CQE, 13 years in tactile & optical CMM datum verification",
+    "bio": "Develops 3-2-1 datum alignment routines, Gage R&R studies, and free-state vs restrained-state fixture correlations for thin-wall stampings."
+  },
+  "thomas-bergstrom": {
+    "id": "thomas-bergstrom",
+    "name": "Thomas Bergstrom",
+    "role": "Tooling & Progressive Die Engineer",
+    "credentials": "15 years in high-speed progressive die design & springback compensation",
+    "bio": "Focuses on coining stations, empirical K-factor calibration, pilot pitch stability, and bend tolerance stack-up mitigation."
+  },
+  "daniel-ortiz": {
+    "id": "daniel-ortiz",
+    "name": "Daniel Ortiz",
+    "role": "Automotive Quality Systems Auditor",
+    "credentials": "IATF 16949 Lead Auditor, PPAP Level 3 & chemical compliance review",
+    "bio": "Covers AIAG core tools, Cpk/Ppk capability qualification, EU RoHS 2015/863, and REACH SVHC article declarations."
+  }
+}

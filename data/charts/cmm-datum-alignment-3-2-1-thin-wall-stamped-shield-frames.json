@@ -1,0 +1,16 @@
+{
+  "chart_type": "bar",
+  "chart_title": "Induced Flatness Error by CMM Probe Force & Fixture Type (0.20 mm C7521)",
+  "article_title": "CMM 3-2-1 Datum Alignment on Thin-Wall Stamped Shield Frames",
+  "standard_ref": "NIST Dimensional Metrology / ASME Y14.5",
+  "og_metric": "0.018 mm vs 0.142 mm Bow Bias",
+  "x_label": "CMM Fixturing & Probe Setup",
+  "y_label": "Apparent Flatness / Profile Error (mm)",
+  "x_values": ["Vacuum Nest + 0.05N Optical", "4-Pt Datum Target + 0.1N Trigger", "1.5 Nm Toggle Clamp + 0.2N", "Unsupported Edge + 0.5N"],
+  "threshold": {"value": 0.08, "label": "Reflow Coplanarity Limit (0.08 mm)"},
+  "series": [
+    {"name": "Measured Frame Coplanarity (mm)", "values": [0.042, 0.049, 0.118, 0.142]},
+    {"name": "Gage Repeatability %GRR", "values": [6.4, 8.2, 19.5, 28.0]}
+  ],
+  "figcaption": "Measured coplanarity distortion and Gage R&R percentage on a 35 x 28 x 0.20 mm C7521 shield frame across four CMM fixturing setups, showing false 0.142 mm failure under 0.5 N unsupported probing."
+}

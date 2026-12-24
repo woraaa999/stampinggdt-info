@@ -1,0 +1,22 @@
+---
+layout: layouts/base.njk
+title: GD&T Bending Tolerance Stack-Up & Cpk Estimator
+description: Interactive tolerance stack-up calculator comparing Worst-Case, RSS, and Bender RSS methods alongside K-factor bend allowance and Cpk/PPM yield.
+permalink: /calculator/index.html
+---
+<h1 class="gdt-headline">GD&amp;T Bending Tolerance Stack-Up &amp; Cpk Estimator</h1>
+<p class="gdt-deck">
+  Calculate progressive die tolerance accumulation, springback die overbend compensation, and statistical process capability indices prior to PPAP dimensional sign-off.
+</p>
+
+{% include "partials/gdt-calculator.njk" %}
+
+<section class="gdt-essay">
+  <h2>Statistical Stack-Up &amp; Capability Methodology</h2>
+  <p>
+    Worst-case stack-up assumes every blanking, piercing, and bending station sits simultaneously at its extreme tolerance boundary. While conservative for low-volume fixtures, high-speed progressive dies with centered SPC distributions typically apply Root Sum of Squares (RSS) or a 1.5 Bender-modified inflation factor to capture minor coil-to-coil mean drift.
+  </p>
+  <p>
+    Before interpreting capability indices against AIAG PPAP thresholds, confirm measurement system Gage R&amp;R remains below 10% of tolerance and verify process stability using X-bar and R control charts.
+  </p>
+</section>

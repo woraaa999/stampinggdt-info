@@ -1,0 +1,16 @@
+{
+  "chart_type": "bar",
+  "chart_title": "90-Degree Bend Angle Cpk Jump: Air Bend vs Wipe vs Coining (1.0 mm SPCC)",
+  "article_title": "Progressive Die Springback Coining to Hold 90-Degree Bend Cpk",
+  "standard_ref": "NIST Capability / ASTM E8",
+  "og_metric": "Cpk 0.92 -> 1.74 via Coining",
+  "x_label": "Die Forming Strategy (90.0 +/- 0.5 deg)",
+  "y_label": "Measured Process Capability (Cpk)",
+  "x_values": ["Wipe Bend (No Overbend)", "Overbend 2.2 deg Only", "Bottoming (15% Squeeze)", "Coining (35% Squeeze)"],
+  "threshold": {"value": 1.67, "label": "Automotive PPAP Target (1.67)"},
+  "series": [
+    {"name": "Across 3 Coil Yield Lots (280-345 MPa)", "values": [0.92, 1.28, 1.46, 1.74]},
+    {"name": "Single Coil Lot Only", "values": [1.31, 1.68, 1.79, 2.08]}
+  ],
+  "figcaption": "Measured 90-degree (+/-0.5 deg) bend angle Cpk across three cold-rolled steel yield lots (280-345 MPa), showing progressive coining at 35% heel compression raising multi-lot Cpk from 0.92 to 1.74."
+}

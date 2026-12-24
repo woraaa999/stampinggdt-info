@@ -1,0 +1,16 @@
+{
+  "chart_type": "bar",
+  "chart_title": "PPAP 300-Piece Run: Initial Ppk vs Ongoing Cpk by Characteristic",
+  "article_title": "PPAP Level 3 Dimensional Results and Cpk 1.67 Capability Targets",
+  "standard_ref": "AIAG Core Tools / NIST",
+  "og_metric": "Ppk 1.82 Pass vs 1.24 Fail",
+  "x_label": "Stamped Special Characteristic (SC)",
+  "y_label": "Capability Index",
+  "x_values": ["Pierce Dia (6.50+/-0.08)", "90-Deg Bend (90+/-0.5)", "Coplanarity (0.08 max)", "Flange Height (12.0+/-0.15)"],
+  "threshold": {"value": 1.67, "label": "AIAG PPAP Initial Ppk Target (1.67)"},
+  "series": [
+    {"name": "Initial 30-pc Ppk (300-pc Run)", "values": [2.14, 1.72, 1.24, 1.82]},
+    {"name": "Ongoing Production Cpk", "values": [2.25, 1.51, 1.38, 1.64]}
+  ],
+  "figcaption": "300-piece PPAP production trial capability indices across four stamping features, showing pierce diameter (Ppk 2.14) and flange height (1.82) passing 1.67 while uncoined bend coplanarity stalls at 1.24."
+}

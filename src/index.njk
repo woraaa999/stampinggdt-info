@@ -1,0 +1,34 @@
+---
+layout: layouts/base.njk
+permalink: /index.html
+---
+{% set jsonLdHtml = site | buildHomeJsonLd %}
+<section class="gdt-lead-banner">
+  <span class="gdt-pill-tag">Stamping GD&amp;T &middot; CMM Metrology &middot; PPAP</span>
+  <h1 class="gdt-headline">Precision Stamping Tolerance Stacks, CMM Alignment &amp; Quality Compliance</h1>
+  <p class="gdt-deck">
+    Engineering briefings covering ASME Y14.5 true position and bonus tolerance, bending stack-up math, 3-2-1 CMM datum simulation, PPAP capability studies, and EU RoHS/REACH declarations.
+  </p>
+  <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1rem;">
+    <a href="/calculator/" class="gdt-btn-primary">Open GD&amp;T &amp; Cpk Estimator</a>
+    <a href="/about/" class="gdt-btn-primary gdt-btn-outline">Editorial Scope</a>
+  </div>
+</section>
+
+<section aria-labelledby="gdt-articles-heading">
+  <h2 id="gdt-articles-heading">Technical Encyclopedia Entries</h2>
+  <div class="gdt-index-list">
+    {% for item in collections.articles %}
+    <article class="gdt-issue-card">
+      <div>
+        <span class="gdt-pill-tag">{{ item.data.standardRef }}</span>
+        <h3><a href="{{ item.url }}">{{ item.data.title }}</a></h3>
+        <p>{{ item.data.description }}</p>
+      </div>
+      <a href="{{ item.url }}" class="gdt-btn-primary">Inspect Specification</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% include "partials/gdt-calculator.njk" %}

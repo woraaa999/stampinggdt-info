@@ -1,0 +1,15 @@
+{
+  "chart_type": "bar",
+  "chart_title": "3-Bend Stamped Bracket Stack-Up Comparison (0.8 mm SUS304)",
+  "article_title": "RSS vs Worst-Case Bending Tolerance Stack-Up in Sheet Metal",
+  "standard_ref": "ASME Y14.5.1 / NIST",
+  "og_metric": "+/-0.14 mm RSS vs +/-0.24 mm WC",
+  "x_label": "Stack-Up Analysis Method",
+  "y_label": "Total Flange Position Envelope (+/- mm)",
+  "x_values": ["Worst-Case Linear", "Bender RSS (k=1.5)", "Pure Statistical RSS", "Measured 6-Sigma Run"],
+  "threshold": {"value": 0.20, "label": "Mating Bracket Clearance Envelope (+/-0.20 mm)"},
+  "series": [
+    {"name": "Calculated / Observed +/- Tolerance (mm)", "values": [0.24, 0.21, 0.14, 0.16]}
+  ],
+  "figcaption": "End-flange positional spread on a three-bend 0.8 mm SUS304 bracket (+/-0.05 mm blank, +/-0.08 mm bend 1, +/-0.08 mm bend 2, +/-0.03 mm pierce), comparing +/-0.24 mm Worst-Case against +/-0.14 mm RSS and +/-0.16 mm observed press spread."
+}

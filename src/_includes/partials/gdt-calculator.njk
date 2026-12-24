@@ -1,0 +1,77 @@
+<section id="gdt-calc-root" class="gdt-workbench" aria-label="GD&T Bending Tolerance Stack-up and Cpk Estimator" data-nosnippet>
+  <h2 style="margin-top:0;">GD&amp;T Bending Tolerance Stack-Up &amp; Cpk Estimator</h2>
+  <p style="margin-top:0;">Evaluate 4-feature stamping stack-ups (Worst-Case, RSS, and Bender-Modified RSS), bend allowance with springback angle, and normal capability Cpk/PPM yield.</p>
+
+  <h3 style="font-size:0.95rem;margin-bottom:0.5rem;">1. Stamping Feature Tolerance Contributors (&plusmn;mm) &amp; Bend Geometry</h3>
+  <div class="gdt-form-grid">
+    <div class="gdt-input-unit">
+      <label for="gdt-t1">Blank / Trim Tol (&plusmn;mm)</label>
+      <input id="gdt-t1" type="number" min="0" step="0.005" value="0.050" />
+    </div>
+    <div class="gdt-input-unit">
+      <label for="gdt-t2">Bend 1 Position (&plusmn;mm)</label>
+      <input id="gdt-t2" type="number" min="0" step="0.005" value="0.080" />
+    </div>
+    <div class="gdt-input-unit">
+      <label for="gdt-t3">Bend 2 Position (&plusmn;mm)</label>
+      <input id="gdt-t3" type="number" min="0" step="0.005" value="0.080" />
+    </div>
+    <div class="gdt-input-unit">
+      <label for="gdt-t4">Pierce / Datum Shift (&plusmn;mm)</label>
+      <input id="gdt-t4" type="number" min="0" step="0.005" value="0.060" />
+    </div>
+    <div class="gdt-input-unit">
+      <label for="gdt-thick">Strip Thickness (mm)</label>
+      <input id="gdt-thick" type="number" min="0.05" step="0.05" value="0.80" />
+    </div>
+    <div class="gdt-input-unit">
+      <label for="gdt-radius">Inside Bend Radius (mm)</label>
+      <input id="gdt-radius" type="number" min="0.05" step="0.05" value="0.80" />
+    </div>
+    <div class="gdt-input-unit">
+      <label for="gdt-kfactor">K-Factor (0.25-0.50)</label>
+      <input id="gdt-kfactor" type="number" min="0.2" max="0.5" step="0.01" value="0.38" />
+    </div>
+    <div class="gdt-input-unit">
+      <label for="gdt-angle">Target Bend Angle (deg)</label>
+      <input id="gdt-angle" type="number" min="1" max="179" step="0.5" value="90" />
+    </div>
+    <div class="gdt-input-unit">
+      <label for="gdt-springback">Springback Overbend (deg)</label>
+      <input id="gdt-springback" type="number" min="0" max="15" step="0.1" value="1.8" />
+    </div>
+  </div>
+
+  <h3 style="font-size:0.95rem;margin-bottom:0.5rem;">2. Process Capability &amp; Defect Rate Inputs</h3>
+  <div class="gdt-form-grid">
+    <div class="gdt-input-unit">
+      <label for="gdt-lsl">Lower Spec Limit (LSL)</label>
+      <input id="gdt-lsl" type="number" step="0.01" value="89.50" />
+    </div>
+    <div class="gdt-input-unit">
+      <label for="gdt-usl">Upper Spec Limit (USL)</label>
+      <input id="gdt-usl" type="number" step="0.01" value="90.50" />
+    </div>
+    <div class="gdt-input-unit">
+      <label for="gdt-mean">Process Mean (&mu;)</label>
+      <input id="gdt-mean" type="number" step="0.01" value="90.05" />
+    </div>
+    <div class="gdt-input-unit">
+      <label for="gdt-sigma">Process Std Dev (&sigma;)</label>
+      <input id="gdt-sigma" type="number" min="0.001" step="0.005" value="0.090" />
+    </div>
+  </div>
+
+  <div class="gdt-stat-strip" aria-live="polite">
+    <div class="gdt-stat-cell"><small>Worst-Case Stack</small><strong id="gdt-out-wc">--</strong></div>
+    <div class="gdt-stat-cell"><small>RSS Statistical Stack</small><strong id="gdt-out-rss">--</strong></div>
+    <div class="gdt-stat-cell"><small>Bender RSS (k=1.5)</small><strong id="gdt-out-brss">--</strong></div>
+    <div class="gdt-stat-cell"><small>Bend Allowance / Die Angle</small><strong id="gdt-out-ba" style="font-size:0.95rem;">--</strong></div>
+    <div class="gdt-stat-cell"><small>Potential Cp</small><strong id="gdt-out-cp">--</strong></div>
+    <div class="gdt-stat-cell"><small>Actual Cpk</small><strong id="gdt-out-cpk">--</strong></div>
+    <div class="gdt-stat-cell"><small>Estimated Rejects</small><strong id="gdt-out-ppm">--</strong></div>
+    <div class="gdt-stat-cell"><small>PPAP Status</small><strong id="gdt-out-verdict" style="font-size:0.95rem;">--</strong></div>
+  </div>
+
+  <script src="/js/gdt-calc.js" defer></script>
+</section>
