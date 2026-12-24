@@ -57,7 +57,7 @@ Evaluating frame geometry under <a href="https://www.asme.org/codes-standards/fi
 | Least-Squares Regression Plane (L2) | Minimizes sum of squared Z distances | Low on twisted frames (~30% understates gap) | Tilts plane and hides corner lift | Die forming angle trend SPC only |
 | Restrained Datum Fixture Clamping | Pulls flimsy parts flat with weights/vacuum | Invalid unless assembly clamps hard | Masks springback twist completely | Thin flexible lids (only with ASME free-state note) |
 
-## Why Three-Point Tangent Planes Mirror Board Assembly
+## Why Do Three-Point Tangent Planes Mirror Board Assembly Physics Better Than Least-Squares?
 
 Think physically about how a lightweight `1.2 gram` EMI frame drops from an SMT nozzle onto wet solder paste bricks resting atop a rigid board. Gravity pulls the frame downward until its three outermost stable support heels touch the board surface, leaving any fourth twisted corner hanging freely in air.
 
@@ -68,7 +68,7 @@ Under <a href="https://www.iso.org/standard/66777.html" rel="noopener noreferrer
   <figcaption>Three-point unweighted support datum isolating true corner coplanarity lift without artificial mechanical clamping.</figcaption>
 </figure>
 
-## Avoiding False-Pass Errors With Optical vs. Touch CMM Probes
+## How Can Teams Avoid False-Pass Errors Across Optical vs. Touch CMM Probes?
 
 ### Why Heavy Tactile Stylus Triggers Deflect Thin Stamping Feet
 
