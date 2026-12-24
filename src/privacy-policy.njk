@@ -35,4 +35,18 @@ permalink: /privacy-policy/index.html
   <p>
     Because this site operates without reader accounts, gated downloads, subscription newsletters, or comment databases, no personal profile deletion procedure is needed. For any privacy questions or to request deletion of a past editorial email thread, email <a href="mailto:{{ site.email }}">{{ site.email }}</a> via our <a href="/contact/">Contact Editorial Desk</a> page. You may also inspect our <a href="/about/">Editorial Methodology</a> and <a href="/terms/">Terms of Reference</a>.
   </p>
+  <h2>7. Static Delivery Security &amp; Volatile Browser Memory Policy</h2>
+  <p>
+    Each page across <code>stampinggdt.info</code> compiles at build time into flat HTML and minimal standalone scripts served behind strict HTTP security headers (<code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy</code>, and <code>Permissions-Policy</code>) that prevent unauthorized framing, third-party script injection, or cross-domain referrer leakage.
+  </p>
+  <p>
+    We intentionally avoid writing user-entered tolerances, target capability values, or form strings into persistent browser <code>localStorage</code>, tracking cookies, or IndexedDB stores. Whenever you reload or close your browser session after using the <a href="/calculator/">GD&amp;T Bending Tolerance Stack-Up &amp; Cpk Estimator</a>, every local input parameter disappears automatically from memory without leaving analytical traces. Browse all published briefings on the <a href="/">StampingGDT homepage</a>.
+  </p>
+  <h2>8. International Reader Privacy &amp; Correspondence Deletion</h2>
+  <p>
+    Every reader visiting StampingGDT Reference from any jurisdiction receives the identical tracker-free, cookie-free static publication without hidden third-party analytics endpoints or marketing cookies. Since no browsing history logs or personal profiles are collected during page views or feed reads, zero tracking profiles exist to opt out of or export.
+  </p>
+  <p>
+    If you have sent an earlier editorial correction or standard citation inquiry and want that email thread permanently purged from our editorial inbox records, send a short request from your original reply address to <a href="mailto:{{ site.email }}">{{ site.email }}</a> and we will remove the correspondence promptly.
+  </p>
 </div>
