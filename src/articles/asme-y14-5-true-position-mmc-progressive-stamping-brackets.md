@@ -1,8 +1,10 @@
 ---
 title: "ASME Y14.5 True Position and MMC for Stamped Mounting Brackets"
+seoTitle: "ASME Y14.5 True Position & MMC for Stamped Brackets"
 description: "Applying ASME Y14.5 true position, Maximum Material Condition bonus tolerance, virtual condition pins, and ASME Y14.43 functional gages to stamped brackets."
-pubDate: 2026-12-24T00:15:00Z
-authorId: "hannah-mercer"
+pubDate: 2026-12-24T00:36:51Z
+updatedDate: 2026-12-24T04:12:18Z
+authorId: "metrology-dfm-desk"
 category: "GD&T Tolerancing"
 standardRef: "ASME Y14.5 / ASME Y14.43"
 takeaway: "Calling out 0.25 mm true position at MMC on a 6.50 +/-0.08 mm stamped M6 clearance hole unlocks up to 0.16 mm of bonus tolerance as punch wear opens the hole toward LMC (6.58 mm). Virtual condition locks at 6.17 mm, guaranteeing M6 bolt assembly while widening die maintenance intervals."

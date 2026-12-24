@@ -1,8 +1,10 @@
 ---
 title: "Progressive Die Springback Coining to Hold 90-Degree Bend Cpk"
+seoTitle: "Progressive Die Springback Coining for 90-Deg Bend Cpk"
 description: "Compensating coil yield variance and elastic springback in 1.0 mm cold-rolled steel progressive dies using heel coining to lift Cpk from 0.92 to 1.74."
-pubDate: 2026-12-24T02:55:00Z
-authorId: "thomas-bergstrom"
+pubDate: 2026-12-24T03:56:04Z
+updatedDate: 2026-12-24T04:24:37Z
+authorId: "tooling-process-desk"
 category: "Progressive Tooling"
 standardRef: "NIST Capability / ASTM E8"
 takeaway: "Elastic springback shifts 90-degree wipe-bent 1.0 mm steel flanges by 1.5 to 3.0 degrees across coil yield batches (280 to 345 MPa), capping multi-lot Cpk at 0.92 against a +/-0.5 degree spec. Adding a 2.2-degree overbend plus a 35% heel coining station lifts ongoing Cpk to 1.74."

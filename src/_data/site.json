@@ -4,6 +4,15 @@
   "domain": "stampinggdt.info",
   "origin": "https://stampinggdt.info",
   "email": "desk@stampinggdt.info",
+  "logoUrl": "https://stampinggdt.info/icon-512.png",
   "tagline": "Precision stamping GD&T tolerance stacks, CMM datum alignment, PPAP capability studies, and RoHS/REACH compliance.",
-  "defaultOgImage": "/images/og-default.jpg"
+  "defaultOgImage": "/images/og-default.jpg",
+  "corePagesLastmod": {
+    "/": "2026-12-24T04:09:22Z",
+    "/calculator/": "2026-12-24T04:11:05Z",
+    "/about/": "2026-12-24T04:12:41Z",
+    "/privacy-policy/": "2026-12-24T04:14:19Z",
+    "/terms/": "2026-12-24T04:15:52Z",
+    "/contact/": "2026-12-24T04:17:08Z"
+  }
 }

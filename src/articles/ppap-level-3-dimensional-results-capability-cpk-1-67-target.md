@@ -1,8 +1,10 @@
 ---
 title: "PPAP Level 3 Dimensional Results and Cpk 1.67 Capability Targets"
+seoTitle: "PPAP Level 3 Dimensional Results & Cpk 1.67 Targets"
 description: "Structuring AIAG PPAP Level 3 dimensional balloon reports, separating initial Ppk >= 1.67 from ongoing Cpk >= 1.33, and handling multi-cavity die data."
-pubDate: 2026-12-24T02:00:00Z
-authorId: "daniel-ortiz"
+pubDate: 2026-12-24T02:38:19Z
+updatedDate: 2026-12-24T04:20:49Z
+authorId: "quality-compliance-desk"
 category: "Automotive PPAP"
 standardRef: "AIAG Core Tools / NIST"
 takeaway: "Automotive PPAP Level 3 sign-off requires a minimum 300-piece significant production run and 30-to-100 sample SPC evaluation on designated Special Characteristics. Initial Ppk must reach at least 1.67 (under 0.6 PPM) before dropping to an ongoing Cpk threshold of 1.33, while multi-cavity dies must never pool bimodal cavity data."

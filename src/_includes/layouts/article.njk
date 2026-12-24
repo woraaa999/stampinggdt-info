@@ -6,7 +6,7 @@
 {% endblock %}
 
 {% block content %}
-{% set author = authors[authorId] or authors['hannah-mercer'] %}
+{% set author = authors[authorId] or authors['metrology-dfm-desk'] %}
 {% set wc = content | wordCount %}
 <article class="gdt-issue-layout">
   <div class="gdt-essay">
@@ -18,7 +18,7 @@
 
     <div class="gdt-credit-bar">
       <span>By <strong>{{ author.name }}</strong> ({{ author.role }})</span>
-      <time datetime="{{ pubDate | isoDate }}">{{ pubDate | shortDate }} UTC</time>
+      <time datetime="{{ (updatedDate or pubDate) | isoDate }}">Updated {{ (updatedDate or pubDate) | shortDate }} UTC</time>
       <span class="gdt-pill-tag">{{ standardRef }}</span>
       <span class="gdt-pill-tag">{{ wc }} words</span>
     </div>
@@ -55,9 +55,9 @@
 
   <aside class="gdt-margin-col" data-nosnippet>
     <div class="gdt-margin-note">
-      <h2>Author Credentials</h2>
+      <h2>Editorial Desk</h2>
       <p><strong>{{ author.name }}</strong><br />{{ author.role }}</p>
-      <p>{{ author.credentials }}</p>
+      <p>{{ author.scope }}</p>
     </div>
 
     <div class="gdt-margin-note">

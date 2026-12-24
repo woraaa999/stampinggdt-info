@@ -1,8 +1,10 @@
 ---
 title: "RSS vs Worst-Case Bending Tolerance Stack-Up in Sheet Metal"
+seoTitle: "RSS vs Worst-Case Bending Stack-Up in Sheet Metal"
 description: "Comparing Worst-Case, pure RSS, and Bender-modified RSS stack-up equations across multi-bend stamped brackets under ASME Y14.5.1 and NIST guidance."
-pubDate: 2026-12-24T00:50:00Z
-authorId: "thomas-bergstrom"
+pubDate: 2026-12-24T01:14:06Z
+updatedDate: 2026-12-24T04:15:02Z
+authorId: "tooling-process-desk"
 category: "Tolerance Stack-Up"
 standardRef: "ASME Y14.5.1 / NIST"
 takeaway: "Across a three-bend 0.8 mm SUS304 mounting bracket summing blank, two bends, and pierce tolerances, Worst-Case linear addition reaches +/-0.24 mm and fails a +/-0.20 mm assembly envelope. Statistical RSS drops the stack to +/-0.14 mm, while Bender-modified RSS (k=1.5) gives a realistic +/-0.21 mm shop-floor budget."

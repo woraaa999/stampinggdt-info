@@ -1,10 +1,15 @@
 ---
 layout: layouts/base.njk
+seoTitle: "StampingGDT: Stamping GD&T, CMM & PPAP Reference"
 permalink: /index.html
 ---
-{% set jsonLdHtml = site | buildHomeJsonLd %}
+{% block headextra %}
+  {% set homeSchema = site | buildHomeJsonLd %}
+  <script type="application/ld+json">{{ homeSchema | safe }}</script>
+{% endblock %}
+
 <section class="gdt-lead-banner">
-  <span class="gdt-pill-tag">Stamping GD&amp;T &middot; CMM Metrology &middot; PPAP</span>
+  <div><span class="gdt-pill-tag">Stamping GD&amp;T &middot; CMM Metrology &middot; PPAP</span></div>
   <h1 class="gdt-headline">Precision Stamping Tolerance Stacks, CMM Alignment &amp; Quality Compliance</h1>
   <p class="gdt-deck">
     Engineering briefings covering ASME Y14.5 true position and bonus tolerance, bending stack-up math, 3-2-1 CMM datum simulation, PPAP capability studies, and EU RoHS/REACH declarations.
@@ -21,7 +26,7 @@ permalink: /index.html
     {% for item in collections.articles %}
     <article class="gdt-issue-card">
       <div>
-        <span class="gdt-pill-tag">{{ item.data.standardRef }}</span>
+        <div><span class="gdt-pill-tag">{{ item.data.standardRef }}</span></div>
         <h3><a href="{{ item.url }}">{{ item.data.title }}</a></h3>
         <p>{{ item.data.description }}</p>
       </div>

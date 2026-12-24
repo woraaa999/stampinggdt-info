@@ -1,8 +1,10 @@
 ---
 title: "RoHS 2015/863 and REACH SVHC Compliance for Plated Stamped Parts"
+seoTitle: "RoHS 2015/863 & REACH SVHC for Plated Stamped Parts"
 description: "Managing 1,000 ppm RoHS 3 phthalate and heavy metal limits, 100 ppm cadmium ceilings, and REACH 0.1% article SVHC rules on stamped and plated hardware."
-pubDate: 2026-12-24T02:30:00Z
-authorId: "daniel-ortiz"
+pubDate: 2026-12-24T03:17:48Z
+updatedDate: 2026-12-24T04:22:14Z
+authorId: "quality-compliance-desk"
 category: "Regulatory Compliance"
 standardRef: "Directive 2011/65/EU / REACH"
 takeaway: "EU RoHS Directive 2011/65/EU and Delegated Directive 2015/863 restrict Pb, Cr6+, and four phthalates below 1,000 ppm and Cd below 100 ppm per homogeneous material layer. Under REACH Regulation (EC) 1907/2006, even a 3% Pb brass insert inside a heavy stamped assembly triggers 0.1 wt% SVHC notification under the once-an-article rule."

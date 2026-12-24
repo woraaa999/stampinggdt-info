@@ -73,7 +73,7 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter('isoDate', (val) => {
     const d = new Date(val);
-    return Number.isNaN(d.getTime()) ? '2026-12-24T00:00:00.000Z' : d.toISOString();
+    return Number.isNaN(d.getTime()) ? '2026-12-24T00:00:00Z' : d.toISOString().replace('.000Z', 'Z');
   });
 
   eleventyConfig.addFilter('shortDate', (val) => {
@@ -97,8 +97,9 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter('buildArticleJsonLd', (article, contentHtml, site, authors) => {
     const data = article.data;
-    const author = authors[data.authorId] || authors['hannah-mercer'];
+    const author = authors[data.authorId] || authors['metrology-dfm-desk'];
     const pageUrl = `${site.origin}${article.url}`;
+    const aboutUrl = `${site.origin}/about/`;
     const words = String(contentHtml || '')
       .replace(/<[^>]+>/g, ' ')
       .replace(/\s+/g, ' ')
@@ -121,14 +122,20 @@ export default function (eleventyConfig) {
           mainEntityOfPage: pageUrl,
           image: [`${site.origin}${data.chartImage}`, `${site.origin}${data.ogImage}`],
           author: {
-            '@type': 'Person',
+            '@type': 'Organization',
             name: author.name,
-            jobTitle: author.role,
+            url: aboutUrl,
           },
           publisher: {
             '@type': 'Organization',
             name: site.brand,
             url: site.origin,
+            logo: {
+              '@type': 'ImageObject',
+              url: site.logoUrl,
+              width: 512,
+              height: 512,
+            },
           },
           citation: (data.citations || []).map((c) => ({
             '@type': 'CreativeWork',
@@ -172,6 +179,12 @@ export default function (eleventyConfig) {
         name: site.brand,
         url: site.origin,
         email: site.email,
+        logo: {
+          '@type': 'ImageObject',
+          url: site.logoUrl,
+          width: 512,
+          height: 512,
+        },
       },
     });
   });

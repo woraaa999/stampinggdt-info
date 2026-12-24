@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{% if title %}{{ title }} | {{ site.shortBrand }}{% else %}{{ site.brand }} | Precision Stamping GD&amp;T &amp; CMM Metrology{% endif %}</title>
+  <title>{{ seoTitle or title or "StampingGDT: Stamping GD&T, CMM & PPAP Reference" }}</title>
   <meta name="description" content="{{ description or site.tagline }}" />
+  {% if robots %}<meta name="robots" content="{{ robots }}" />{% endif %}
   <link rel="canonical" href="{{ site.origin }}{{ page.url }}" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -25,9 +26,6 @@
   <meta name="twitter:description" content="{{ description or site.tagline }}" />
   <meta name="twitter:image" content="{{ site.origin }}{{ ogImage or site.defaultOgImage }}" />
   <link rel="alternate" type="application/rss+xml" title="{{ site.brand }}" href="/rss.xml" />
-  {% if jsonLdHtml %}
-  <script type="application/ld+json">{{ jsonLdHtml | safe }}</script>
-  {% endif %}
   {% block headextra %}{% endblock %}
 </head>
 <body class="gdt-page">
@@ -43,6 +41,15 @@
         <a href="/about/" class="gdt-menu-link">About</a>
         <a href="/contact/" class="gdt-menu-link">Contact</a>
       </nav>
+      <details class="gdt-mob-nav">
+        <summary class="gdt-mob-trigger" aria-label="Toggle editorial menu">Index</summary>
+        <nav class="gdt-mob-panel" aria-label="Mobile navigation">
+          <a href="/">Articles</a>
+          <a href="/calculator/">Stack &amp; Cpk</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+      </details>
     </div>
   </header>
 

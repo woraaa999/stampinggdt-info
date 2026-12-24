@@ -4,13 +4,10 @@ eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>{{ site.origin }}/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>{{ site.origin }}/calculator/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>{{ site.origin }}/about/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>{{ site.origin }}/privacy-policy/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>{{ site.origin }}/terms/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>{{ site.origin }}/contact/</loc><lastmod>2026-12-24</lastmod></url>
+  {%- for path, lastmod in site.corePagesLastmod %}
+  <url><loc>{{ site.origin }}{{ path }}</loc><lastmod>{{ lastmod }}</lastmod></url>
+  {%- endfor %}
   {%- for article in collections.articles %}
-  <url><loc>{{ site.origin }}{{ article.url }}</loc><lastmod>{{ (article.data.updatedDate or article.data.pubDate) | shortDate }}</lastmod></url>
+  <url><loc>{{ site.origin }}{{ article.url }}</loc><lastmod>{{ (article.data.updatedDate or article.data.pubDate) | isoDate }}</lastmod></url>
   {%- endfor %}
 </urlset>

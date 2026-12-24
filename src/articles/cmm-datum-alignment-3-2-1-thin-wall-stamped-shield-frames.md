@@ -1,8 +1,10 @@
 ---
 title: "CMM 3-2-1 Datum Alignment on Thin-Wall Stamped Shield Frames"
+seoTitle: "CMM 3-2-1 Datum Alignment on Thin-Wall Shield Frames"
 description: "Preventing probe deflection, toggle-clamp distortion, and Gage R&R failures during CMM 3-2-1 datum alignment on 0.20 mm stamped shield frames."
-pubDate: 2026-12-24T01:25:00Z
-authorId: "hannah-mercer"
+pubDate: 2026-12-24T01:53:33Z
+updatedDate: 2026-12-24T04:18:27Z
+authorId: "metrology-dfm-desk"
 category: "CMM Metrology"
 standardRef: "NIST Dimensional Metrology / ASME Y14.5"
 takeaway: "Probing an unsupported 0.20 mm C7521 stamped shield frame with a standard 0.5 N tactile stylus bends the flange by 0.142 mm and inflates %GRR to 28.0%. Switching to four datum target pads with 0.1 N micro-force probing or non-contact optical edges holds true 0.049 mm coplanarity at 8.2% GRR."
