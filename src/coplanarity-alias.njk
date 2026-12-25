@@ -1,0 +1,125 @@
+---
+layout: layouts/base.njk
+title: "Coplanarity Datum Selection on Stamped EMI Shield Frames"
+seoTitle: "Coplanarity Datum Selection for Shield Frames | StampingGDT"
+description: "Compare three-point tangent plane versus least-squares regression datums when measuring <=0.05 mm coplanarity on stamped EMI shield frames."
+ogType: article
+ogImage: "/charts/gdt-granite-datum-frame-hero-og.jpg"
+canonicalPath: "/coplanarity-datum-selection-stamped-frames/"
+permalink: "/coplanarity-datum-selection-stamped-emi-shield-frames/index.html"
+eleventyExcludeFromCollections: true
+---
+{% set currentArticle = collections.articles | findBySlug('coplanarity-datum-selection-stamped-frames') %}
+{% block headextra %}
+  {% if currentArticle %}
+    {% set jsonLdString = currentArticle | buildArticleJsonLd(currentArticle.content, site, authors) %}
+    <script type="application/ld+json">{{ jsonLdString | safe }}</script>
+  {% endif %}
+{% endblock %}
+
+{% if currentArticle %}
+{% set d = currentArticle.data %}
+{% set author = authors[d.authorId] or authors['metrology-dfm-desk'] %}
+{% set wc = currentArticle | articleWordCount(currentArticle.content) %}
+{% set chartSummary = currentArticle.fileSlug | getChartSummary %}
+<article class="gdt-issue-layout">
+  <div class="gdt-essay">
+    <nav class="gdt-kicker-trail" aria-label="Breadcrumb" data-nosnippet>
+      <a href="/">Index</a>
+      <span aria-hidden="true">/</span>
+      <span>{{ d.title }}</span>
+    </nav>
+
+    <h1 class="gdt-headline">{{ d.title }}</h1>
+
+    <div class="gdt-credit-bar" data-nosnippet>
+      <span>Prepared by <strong>{{ author.name }}</strong> &mdash; {{ author.role }}</span>
+      <time datetime="{{ (d.updatedDate or d.pubDate) | isoDate }}">{{ (d.updatedDate or d.pubDate) | dotDate }}</time>
+      <span class="gdt-pill-tag">{{ d.standardRef }}</span>
+      <span class="gdt-pill-tag">{{ wc }} words</span>
+    </div>
+
+    <section class="gdt-brief-box" aria-label="Metrology Brief">
+      <span class="gdt-brief-label">Metrology Brief</span>
+      <p>{{ d.takeaway }}</p>
+    </section>
+
+    <figure class="gdt-plate">
+      <img src="{{ d.chartImage }}" srcset="{{ d.chartImage | replace('.webp', '-768w.webp') }} 768w, {{ d.chartImage }} 1200w" sizes="(max-width: 768px) 100vw, 1200px" alt="{{ d.chartAlt }}" width="1200" height="675" class="skip-lazy" data-no-lazy="1" loading="eager" fetchpriority="high" decoding="sync" />
+      <figcaption>{{ d.figcaption }}</figcaption>
+    </figure>
+
+    {% if chartSummary and chartSummary.rows.length > 0 %}
+    <details class="gdt-chart-drawer" data-nosnippet>
+      <summary class="gdt-drawer-trigger">Plotted Coordinates ({{ chartSummary.yLabel }})</summary>
+      <div class="gdt-grid-scroll">
+        <table>
+          <caption>{{ chartSummary.title }}{% if chartSummary.thresholdLabel %} &mdash; {{ chartSummary.thresholdLabel }}{% endif %}</caption>
+          <thead>
+            <tr>
+              {% for h in chartSummary.headers %}
+              <th scope="col">{{ h }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in chartSummary.rows %}
+            <tr>
+              {% for cell in row %}
+              <td>{{ cell }}</td>
+              {% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </details>
+    {% endif %}
+
+    {{ currentArticle.content | safe }}
+
+    <h2>Technical FAQ</h2>
+    <div class="gdt-faq-grid">
+      {% for faq in d.faqs %}
+      <div class="gdt-faq-row">
+        <h3>{{ faq.q }}</h3>
+        <p>{{ faq.a }}</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <h2>Standards &amp; Regulatory Citations</h2>
+    <ul>
+      {% for c in d.citations %}
+      <li><a href="{{ c.url }}" rel="noopener noreferrer">{{ c.code }} &mdash; {{ c.title }}</a> ({{ c.publisher }})</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <aside class="gdt-margin-col" data-nosnippet>
+    <div class="gdt-margin-note">
+      <h2>Editorial Attribution</h2>
+      <p><strong>{{ author.name }}</strong><br />{{ author.role }}</p>
+    </div>
+
+    <div class="gdt-margin-note">
+      <h2>Stack &amp; Cpk Tool</h2>
+      <a href="/calculator/" class="gdt-btn-primary">Read Brief &rarr; Calculator</a>
+    </div>
+
+    {% if d.related and d.related.length > 0 %}
+    <div class="gdt-margin-note">
+      <h2>Related Briefings</h2>
+      <ul class="gdt-margin-list">
+        {% for slug in d.related.slice(0, 2) %}
+          {% set target = collections.articles | findBySlug(slug) %}
+          {% if target %}
+          <li><a href="{{ target.url }}">{{ target.data.title }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </aside>
+</article>
+{% endif %}

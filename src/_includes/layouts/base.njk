@@ -6,7 +6,7 @@
   <title>{{ seoTitle or title or "StampingGDT: Stamping GD&T, CMM & PPAP Reference" }}</title>
   <meta name="description" content="{{ description or site.tagline }}" />
   {% if robots %}<meta name="robots" content="{{ robots }}" />{% endif %}
-  {% if page.url and page.url != '/404.html' %}<link rel="canonical" href="{{ site.origin }}{{ page.url }}" />{% endif %}
+  {% if page.url and page.url != '/404.html' %}<link rel="canonical" href="{{ site.origin }}{{ canonicalPath or page.url }}" />{% endif %}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -17,7 +17,7 @@
   <meta property="og:type" content="{{ ogType or 'website' }}" />
   <meta property="og:title" content="{{ title or site.brand }}" />
   <meta property="og:description" content="{{ description or site.tagline }}" />
-  <meta property="og:url" content="{{ site.origin }}{{ page.url }}" />
+  <meta property="og:url" content="{{ site.origin }}{{ canonicalPath or page.url }}" />
   <meta property="og:image" content="{{ site.origin }}{{ ogImage or site.defaultOgImage }}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -26,6 +26,7 @@
   <meta name="twitter:description" content="{{ description or site.tagline }}" />
   <meta name="twitter:image" content="{{ site.origin }}{{ ogImage or site.defaultOgImage }}" />
   <link rel="alternate" type="application/rss+xml" title="{{ site.brand }}" href="/rss.xml" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   {% block headextra %}
     {% if schemaType %}
       {% set autoJsonLd = page.url | buildPageJsonLd(seoTitle or title, description, schemaType, site) %}
@@ -82,6 +83,7 @@
         <li><a href="/contact/">Contact</a></li>
         <li><a href="/llms.txt">llms.txt</a></li>
         <li><a href="/rss.xml">RSS</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
       </ul>
     </div>
   </footer>
