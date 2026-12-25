@@ -29,7 +29,7 @@ citations:
   - code: "ISO 22514-2"
     title: "Statistical methods in process management — Capability and performance"
     publisher: "ISO"
-    url: "https://www.iso.org/standard/57885.html"
+    url: "https://www.iso.org/standard/71617.html"
   - code: "ASME Y14.5"
     title: "Dimensioning and Tolerancing"
     publisher: "ASME"
@@ -44,7 +44,7 @@ citations:
     url: "https://www.iso.org/standard/66777.html"
 ---
 
-Static capability numbers taken solely from 30 clean T1 samples mislead volume buyers once a progressive stamping die enters multi-month production. Blanking punches and wipe blocks abrade linearly over hundreds of thousands of coil strikes, so SPC control charts must detect steady dimensional drift weeks before hard tolerance walls break. Structuring periodic subgroup sampling per <a href="https://www.iso.org/standard/57885.html" rel="noopener noreferrer">ISO 22514 statistical process capability frameworks</a> protects automated SMT yields and keeps critical shielding features safely past `Cpk >= 1.67`.
+Static capability numbers taken solely from 30 clean T1 samples mislead volume buyers once a progressive stamping die enters multi-month production. Blanking punches and wipe blocks abrade linearly over hundreds of thousands of coil strikes, so SPC control charts must detect steady dimensional drift weeks before hard tolerance walls break. Structuring periodic subgroup sampling per <a href="https://www.iso.org/standard/71617.html" rel="noopener noreferrer">ISO 22514 statistical process capability frameworks</a> protects automated SMT yields and keeps critical shielding features safely past `Cpk >= 1.67`.
 
 ## Progressive Tooling Wear Signatures & SPC Intervention Triggers
 

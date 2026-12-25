@@ -41,12 +41,12 @@ citations:
   - code: "ASTM B122/B122M"
     title: "Standard Specification for Copper-Nickel-Zinc Alloy Strip"
     publisher: "ASTM International"
-    url: "https://www.astm.org/b0122_b0122m-16r22.html"
+    url: "https://store.astm.org/b0122_b0122m-26.html"
 ---
 
 When CAD assemblies flatten folded four-wall shields using generic software sheet-metal defaults (`K = 0.50` or `K = 0.33`), first-article pressed housings consistently measure oversize or undersize across snapped perimeter flanges. Pairing empirical **sheet metal k factor** calibration with strict blanking burr side control keeps finished parts inside `&plusmn;0.10 mm` general envelopes and `&plusmn;0.05 mm` critical cavity zones.
 
-Validating neutral-axis bend allowance alongside <a href="https://www.iso.org/standard/7748.html" rel="noopener noreferrer">ISO 2768 tolerance tables</a> and <a href="https://www.astm.org/b0122_b0122m-16r22.html" rel="noopener noreferrer">alloy strip ductility behavior</a> keeps progressive tools on target from the first T1 press hit.
+Validating neutral-axis bend allowance alongside <a href="https://www.iso.org/standard/7748.html" rel="noopener noreferrer">ISO 2768 tolerance tables</a> and <a href="https://store.astm.org/b0122_b0122m-26.html" rel="noopener noreferrer">alloy strip ductility behavior</a> keeps progressive tools on target from the first T1 press hit.
 
 ## Thin-Gauge K-Factor & Burr Orientation Impact Table
 

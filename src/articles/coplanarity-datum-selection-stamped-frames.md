@@ -37,7 +37,7 @@ citations:
   - code: "IPC-A-610"
     title: "Acceptability of Electronic Assemblies"
     publisher: "IPC"
-    url: "https://www.ipc.org/ipc-a-610"
+    url: "https://www.electronics.org/TOC/IPC-A-610G.pdf"
   - code: "ISO 2768"
     title: "General tolerances for linear and angular dimensions"
     publisher: "ISO"
@@ -84,7 +84,7 @@ Point count drives whether you catch saddle bow. A four-corner check on a `35 mm
 
 Set rejection thresholds against the paste brick, not the drawing alone. With a `0.12 mm` stencil and `0.15 mm` pad width, a `0.05 mm` coplanarity limit leaves `0.07 mm` of paste column for wetting — workable. Push coplanarity to `0.08 mm` and the remaining `0.04 mm` column collapses under frame weight before the oven reaches liquidus, producing head-in-pillow or full opens that pass visual inspection and fail in the field. Reject at `0.05 mm` on the tangent plane, and reject any part where the tangent-plane and least-squares numbers diverge by more than `0.015 mm` — that divergence is itself a signature of isolated corner twist.
 
-Correlate coplanarity margins interactively in our <a href="/calculator/">GD&T stack-up & Cpk calculator</a> alongside <a href="/articles/cmm-datum-alignment-3-2-1-thin-wall-stamped-shield-frames/">3-2-1 datum alignment rules</a> and <a href="https://www.ipc.org/ipc-a-610" rel="noopener noreferrer">IPC assembly standoff checks</a>.
+Correlate coplanarity margins interactively in our <a href="/calculator/">GD&T stack-up & Cpk calculator</a> alongside <a href="/articles/cmm-datum-alignment-3-2-1-thin-wall-stamped-shield-frames/">3-2-1 datum alignment rules</a> and <a href="https://www.electronics.org/TOC/IPC-A-610G.pdf" rel="noopener noreferrer">IPC assembly standoff checks</a>.
 
 ## Specifying Unambiguous Coplanarity Callouts on Print
 
