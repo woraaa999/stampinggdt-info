@@ -2,8 +2,8 @@
 title: "Burr Orientation & Bend K-Factor Effects in 0.15–0.30 mm Shields"
 seoTitle: "Burr Orientation & Bend K-Factor in Shields | StampingGDT"
 description: "Quantify blanked burr direction and K-factor neutral axis shifts to hold +/-0.05 to +/-0.10 mm external tolerances on thin sheet shields."
-pubDate: 2027-01-01T10:00:00Z
-updatedDate: 2027-01-01T10:00:00Z
+pubDate: 2027-01-05T14:18:00Z
+updatedDate: 2027-01-05T14:18:00Z
 authorId: "tooling-process-desk"
 category: "Bending Tolerance"
 standardRef: "DIN 6935 / ASME Y14.5"

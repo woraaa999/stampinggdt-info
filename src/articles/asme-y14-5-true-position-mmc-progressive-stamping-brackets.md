@@ -151,4 +151,4 @@ Track hole diameter and positional scatter together on X-bar and R charts across
 
 Under ASME Y14.43 absolute tolerancing rules, allocate 5 percent of the positional zone for go-gage pin manufacturing tolerance and 5 percent for wear allowance inside the part tolerance boundary. On a 6.17 mm virtual condition pin, machining the pin to 6.18 mm plus 0.01 mm protects assembly fit while preventing false rejections on borderline stamped lots.
 
-
+Document base alloy hexavalent chromium and restricted substance tolerances prior to final print sign-off via our <a href="/articles/rohs-2015-863-reach-svhc-compliance-plated-stamped-parts/">RoHS &amp; REACH compliance checklist</a>.

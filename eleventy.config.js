@@ -101,9 +101,10 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addCollection('articles', (collectionApi) => {
     const now = new Date();
+    const previewFuture = process.env.PREVIEW_FUTURE === '1';
     return collectionApi
       .getFilteredByGlob('src/articles/*.md')
-      .filter((a) => !a.data.pubDate || new Date(a.data.pubDate) <= now)
+      .filter((a) => previewFuture || !a.data.pubDate || new Date(a.data.pubDate) <= now)
       .sort((a, b) => new Date(b.data.pubDate) - new Date(a.data.pubDate));
   });
 

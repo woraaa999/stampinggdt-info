@@ -3,7 +3,7 @@ title: "PPAP Level 3 Dimensional Results and Cpk 1.67 Capability Targets"
 seoTitle: "PPAP Level 3 Dimensional Results & Cpk 1.67 Targets"
 description: "Structuring AIAG PPAP Level 3 dimensional balloon reports, separating initial Ppk >= 1.67 from ongoing Cpk >= 1.33, and handling multi-cavity die data."
 pubDate: 2026-12-24T02:38:19Z
-updatedDate: 2026-12-24T04:20:49Z
+updatedDate: 2026-12-25T09:33:00Z
 authorId: "quality-compliance-desk"
 category: "Automotive PPAP"
 standardRef: "AIAG Core Tools / NIST"
@@ -37,6 +37,14 @@ citations:
     title: "NIST/SEMATECH — Univariate and Multivariate Control Charts"
     publisher: "NIST"
     url: "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc3.htm"
+  - code: "NIST CMS Software Testing"
+    title: "Testing Coordinate Measuring System Software — NIST Dimensional Fitting Benchmarks"
+    publisher: "NIST"
+    url: "https://www.nist.gov/publications/testing-coordinate-measuring-system-software"
+  - code: "NIST Statistical Glossary"
+    title: "NIST/SEMATECH Engineering Statistics Glossary — Population vs Subgroup Dispersion"
+    publisher: "NIST"
+    url: "https://www.itl.nist.gov/div898/handbook/glossary.htm"
 ---
 ## Core Dimensional Deliverables in PPAP Level 3
 
@@ -44,11 +52,11 @@ Level 3 stands as the default automotive Production Part Approval Process (PPAP)
 
 Parts must run on production tooling at full rated press stroke speed—typically 150 to 450 strokes per minute—across a minimum 300-piece significant production run unless customer agreements specify otherwise. From that continuous run, quality labs extract five numbered parts per die cavity for 100 percent ballooned drawing inspection.
 
-Every numbered dimension on the master print receives a matching CMM or calibrated pin measurement entry alongside Measurement System Analysis (MSA) proof showing Gage R&amp;R below 10 percent.
+Every numbered dimension on the master print receives a matching CMM or calibrated pin measurement entry alongside Measurement System Analysis (MSA) proof showing Gage R&amp;R below 10 percent and validated least-squares circle fitting per <a href="https://www.nist.gov/publications/testing-coordinate-measuring-system-software" rel="noopener noreferrer">NIST coordinate measuring system algorithm benchmarks</a>.
 
 ## Distinguishing Initial Ppk >= 1.67 from Ongoing Cpk >= 1.33
 
-Many stamping engineers use Ppk and Cpk interchangeably, triggering rejections during Tier-1 Supplier Quality Engineer audits. As defined in the <a href="https://www.itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm" rel="noopener noreferrer">NIST Engineering Statistics Handbook</a>, initial capability Ppk evaluates total variation using overall sample standard deviation across the entire launch lot.
+Many stamping engineers use Ppk and Cpk interchangeably, triggering rejections during Tier-1 Supplier Quality Engineer audits. As defined in the <a href="https://www.itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm" rel="noopener noreferrer">NIST Engineering Statistics Handbook</a> and <a href="https://www.itl.nist.gov/div898/handbook/glossary.htm" rel="noopener noreferrer">NIST capability distribution terminology</a>, initial capability Ppk evaluates total variation using overall sample standard deviation across the entire launch lot.
 
 Ongoing capability Cpk instead estimates short-term variation from subgroup ranges (R-bar divided by d2), reflecting pure press repeatability inside consecutive five-piece hourly checks. Because initial launch lots lack months of tool-wear optimization, AIAG requires Ppk of at least 1.67 at PPAP submission.
 
@@ -147,4 +155,4 @@ Verify that automated carrier tape pockets support stamped shield frames along r
 
 If an OEM assembly schedule demands parts before final coining tool revisions lift a 1.38 Cpk characteristic above 1.67, request a formal Interim Approval signed by customer supplier quality engineering. Pair the interim warrant with daily containment sort logs, a committed die-modification Gantt date, and updated Control Plan revision numbers.
 
-
+Always archive material test declarations for post-plated stamped parts alongside dimensional tables per our <a href="/articles/rohs-2015-863-reach-svhc-compliance-plated-stamped-parts/">RoHS 2015/863 and REACH SVHC compliance protocol</a>, and verify foot seating against our <a href="/coplanarity-datum-selection-stamped-frames/">three-point coplanarity datum method</a>.

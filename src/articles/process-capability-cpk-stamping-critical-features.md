@@ -2,8 +2,8 @@
 title: "Progressive Stamping Cpk Control & Punch Wear Drift Charts"
 seoTitle: "Stamping Cpk & Punch Wear Control Charts | StampingGDT"
 description: "Monitor progressive die punch wear drift, Cpk >= 1.67 sampling cadence, and X-bar/R trend triggers across stamped EMI shield runs."
-pubDate: 2026-12-28T10:00:00Z
-updatedDate: 2026-12-28T10:00:00Z
+pubDate: 2026-12-28T13:36:00Z
+updatedDate: 2026-12-28T13:36:00Z
 authorId: "quality-compliance-desk"
 category: "Process Capability"
 standardRef: "IATF 16949 / ISO 22514"

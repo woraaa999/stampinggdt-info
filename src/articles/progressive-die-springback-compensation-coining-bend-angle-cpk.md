@@ -3,7 +3,7 @@ title: "Progressive Die Springback Coining to Hold 90-Degree Bend Cpk"
 seoTitle: "Progressive Die Springback Coining for 90-Deg Bend Cpk"
 description: "Compensating coil yield variance and elastic springback in 1.0 mm cold-rolled steel progressive dies using heel coining to lift Cpk from 0.92 to 1.74."
 pubDate: 2026-12-24T03:56:04Z
-updatedDate: 2026-12-24T04:24:37Z
+updatedDate: 2026-12-25T09:49:00Z
 authorId: "tooling-process-desk"
 category: "Progressive Tooling"
 standardRef: "NIST Capability / ASTM E8"
@@ -31,6 +31,14 @@ citations:
     title: "ASTM E8/E8M-24 — Tension Testing of Metallic Materials"
     publisher: "ASTM International"
     url: "https://store.astm.org/e0008_e0008m-24.html"
+  - code: "The Fabricator Die Science"
+    title: "Die Science: Preventing Springback in Thin High-Strength Metals"
+    publisher: "The Fabricator"
+    url: "https://www.thefabricator.com/thefabricator/article/bending/die-science-preventing-springback-in-thin-high-strength-metals"
+  - code: "NIST Dataplot Cpk"
+    title: "NIST Dataplot Reference Manual — Process Capability Index (Cpk) Equations"
+    publisher: "NIST"
+    url: "https://www.itl.nist.gov/div898/software/dataplot/refman2/ch2/cpk.pdf"
 ---
 ## Why Coil Yield Scatter Defeats Pure Wipe Bending
 
@@ -46,7 +54,7 @@ Die builders deploy three escalating countermeasures to tame springback scatter.
 
 Bottoming presses the entire bend leg firmly into a rigid V-block or wiper pad under roughly 15 percent local tonnage spike, reducing scatter moderately while still leaving tensile stresses active across the outer neutral axis.
 
-True heel coining targets the inside bend corner root directly with a radiused coining bead or stepped heel punch, squeezing local strip thickness by 25 percent to 35 percent. Compressing the neutral-axis zone beyond compressive yield eliminates the opposing elastic bending moment completely.
+True heel coining targets the inside bend corner root directly with a radiused coining bead or stepped heel punch, squeezing local strip thickness by 25 percent to 35 percent. As detailed in <a href="https://www.thefabricator.com/thefabricator/article/bending/die-science-preventing-springback-in-thin-high-strength-metals" rel="noopener noreferrer">die science thin-strip springback compensation principles</a>, compressing the neutral-axis zone beyond compressive yield eliminates the opposing elastic bending moment completely and keeps multi-lot capability high under <a href="https://www.itl.nist.gov/div898/software/dataplot/refman2/ch2/cpk.pdf" rel="noopener noreferrer">NIST statistical Cpk definitions</a>.
 
 <div class="gdt-grid-scroll">
   <table>

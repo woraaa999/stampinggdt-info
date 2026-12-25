@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
-  <link rel="stylesheet" href="/css/gdt-editorial.css?v=20261224d" />
+  <link rel="stylesheet" href="/css/gdt-editorial.css?v=20261225a" />
   <meta property="og:site_name" content="{{ site.brand }}" />
   <meta property="og:type" content="{{ ogType or 'website' }}" />
   <meta property="og:title" content="{{ title or site.brand }}" />
@@ -87,5 +87,29 @@
       </ul>
     </div>
   </footer>
+  <script>
+    document.addEventListener('click', function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest('.yt-lite-play') : null;
+      if (!btn) return;
+      var card = btn.closest('.yt-lite-card');
+      if (!card || card.dataset.ytLoaded === '1') return;
+      var id = card.getAttribute('data-yt-id');
+      if (!id) return;
+      var title = card.getAttribute('data-yt-title') || 'Metrology Video';
+      var thumb = card.querySelector('.yt-lite-thumb');
+      if (!thumb) return;
+      card.dataset.ytLoaded = '1';
+      var wrap = document.createElement('div');
+      wrap.className = 'yt-lite-frame';
+      var iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+      iframe.title = title;
+      iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      iframe.setAttribute('allowfullscreen', '');
+      iframe.loading = 'lazy';
+      wrap.appendChild(iframe);
+      thumb.replaceWith(wrap);
+    });
+  </script>
 </body>
 </html>

@@ -54,21 +54,21 @@ a:hover { color: var(--gdt-teal); }
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  min-height: 54px;
-  padding: 0.35rem 0;
+  min-height: 36px;
+  padding: 0.2rem 0;
 }
 
 .gdt-masthead {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 44px;
+  min-height: 32px;
   color: var(--gdt-ink);
   font-family: var(--gdt-serif);
   font-weight: 700;
   letter-spacing: -0.02em;
   text-decoration: none;
-  font-size: 1.2rem;
+  font-size: 1.12rem;
   flex-shrink: 0;
 }
 
@@ -84,15 +84,15 @@ a:hover { color: var(--gdt-teal); }
   gap: 0.5rem 1.25rem;
   border-top: 1px solid var(--gdt-hairline);
   border-bottom: 2px solid var(--gdt-ink);
-  min-height: 44px;
+  min-height: 36px;
 }
 
 .gdt-menu-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.45rem 0.65rem;
-  min-height: 44px;
+  padding: 0.2rem 0.65rem;
+  min-height: 36px;
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--gdt-muted);
@@ -653,4 +653,80 @@ a:hover { color: var(--gdt-teal); }
   align-items: center;
   min-height: 44px;
   padding: 0.2rem 0.15rem;
+}
+
+.yt-lite-card {
+  margin: 1.5rem 0;
+  border: 1px solid var(--gdt-ink);
+  border-left: 5px solid var(--gdt-teal);
+  background: var(--gdt-paper);
+}
+
+.yt-lite-thumb,
+.yt-lite-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #111827;
+}
+
+.yt-lite-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.9;
+}
+
+.yt-lite-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.yt-lite-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  min-height: 48px;
+  padding: 0.7rem 1.35rem;
+  background: #111827;
+  color: #f0fdfa;
+  border: 2px solid #14b8a6;
+  font-family: var(--gdt-mono);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.yt-lite-play:hover {
+  background: var(--gdt-teal);
+  color: #ffffff;
+}
+
+.yt-lite-meta {
+  padding: 0.85rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.yt-lite-kicker {
+  font-family: var(--gdt-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--gdt-teal-dark);
+  font-weight: 700;
+}
+
+.yt-lite-meta strong {
+  font-size: 0.98rem;
+  color: var(--gdt-ink);
+}
+
+.yt-lite-meta small {
+  font-size: 0.8rem;
+  color: var(--gdt-muted);
 }

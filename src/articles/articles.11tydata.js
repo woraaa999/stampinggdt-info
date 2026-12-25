@@ -2,7 +2,7 @@ export default function () {
   return {
     eleventyComputed: {
       permalink: (data) => {
-        if (data.pubDate && new Date(data.pubDate) > new Date()) {
+        if (process.env.PREVIEW_FUTURE !== '1' && data.pubDate && new Date(data.pubDate) > new Date()) {
           return false;
         }
         if (data.customPath) {
@@ -12,7 +12,7 @@ export default function () {
         return `/articles/${data.page.fileSlug}/index.html`;
       },
       eleventyExcludeFromCollections: (data) =>
-        Boolean(data.pubDate && new Date(data.pubDate) > new Date()),
+        process.env.PREVIEW_FUTURE !== '1' && Boolean(data.pubDate && new Date(data.pubDate) > new Date()),
       ogImage: (data) => data.ogImage || '/images/og-default.jpg',
     },
   };

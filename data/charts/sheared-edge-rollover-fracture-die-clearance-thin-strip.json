@@ -1,0 +1,17 @@
+{
+  "chart_type": "line",
+  "chart_title": "Burnish Land Ratio & Burr Height vs Punch-Die Clearance (0.20 mm C7521)",
+  "article_title": "Die Clearance Percentage vs Edge Rollover & Burr on Thin Strip",
+  "standard_ref": "ASME Y14.5 / Die Mechanics",
+  "og_metric": "0.014 mm Burr @ 6% Clearance",
+  "x_label": "Per-Side Die Clearance (% of Strip Thickness t)",
+  "y_label": "Measured Edge Zone (% of t or um Burr)",
+  "x_values": [2, 4, 6, 8, 10, 12, 15],
+  "threshold": {"value": 25.0, "label": "Max Permissible Burr Limit (25 um)"},
+  "series": [
+    {"name": "Clean Burnished Shear Land (% of t)", "values": [64.0, 52.0, 44.0, 36.0, 29.0, 22.0, 16.0]},
+    {"name": "Measured Breakage Burr Height (um)", "values": [12.0, 11.5, 14.0, 18.5, 24.0, 32.5, 44.0]},
+    {"name": "Edge Rollover Depth (% of t)", "values": [5.0, 7.5, 10.0, 13.5, 17.0, 21.0, 26.5]}
+  ],
+  "figcaption": "Sheared edge cross-section metrics for 0.20 mm half-hard C7521 strip from 2% to 15% per-side punch clearance, highlighting optimal 5-7% window keeping burrs under 25 um without secondary shear."
+}

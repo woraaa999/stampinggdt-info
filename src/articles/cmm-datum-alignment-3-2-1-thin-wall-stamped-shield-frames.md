@@ -3,7 +3,7 @@ title: "CMM 3-2-1 Datum Alignment on Thin-Wall Stamped Shield Frames"
 seoTitle: "CMM 3-2-1 Datum Alignment on Thin-Wall Shield Frames"
 description: "Preventing probe deflection, toggle-clamp distortion, and Gage R&R failures during CMM 3-2-1 datum alignment on 0.20 mm stamped shield frames."
 pubDate: 2026-12-24T01:53:33Z
-updatedDate: 2026-12-24T04:18:27Z
+updatedDate: 2026-12-25T09:19:00Z
 authorId: "metrology-dfm-desk"
 category: "CMM Metrology"
 standardRef: "NIST Dimensional Metrology / ASME Y14.5"
@@ -33,6 +33,10 @@ citations:
     title: "ASME Y14.5 — Dimensioning and Tolerancing"
     publisher: "ASME"
     url: "https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-tolerancing"
+  - code: "NIST CMS Software Testing"
+    title: "Testing Coordinate Measuring System Software — Plane & Feature Fitting Verification"
+    publisher: "NIST"
+    url: "https://www.nist.gov/publications/testing-coordinate-measuring-system-software"
 ---
 ## Why Thin Stamped Frames Fail Tactile CMM Programs
 
@@ -48,7 +52,19 @@ Classical 3-2-1 alignment locks six degrees of spatial freedom: three points est
 
 On stamped sheet metal, probing arbitrary three-point planes across large rolled surfaces introduces severe angular leverage errors if one probe hit lands near a sheared burr or dimple. Under <a href="https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-tolerancing" rel="noopener noreferrer">ASME Y14.5 datum target rules</a>, explicitly define four corner datum target areas (A1 through A4) on the drawing rather than leaving primary plane selection to CMM programmers.
 
-For secondary datum B and tertiary datum C, avoid probing sheared vertical wall thicknesses directly with a 2.0 mm stylus sphere. Thin 0.20 mm edges sit smaller than the stylus equator, causing cosine shank hits or slipped readings on fracture zones; probe two small pierced pilot holes or formed datum tabs instead.
+For secondary datum B and tertiary datum C, avoid probing sheared vertical wall thicknesses directly with a 2.0 mm stylus sphere. Thin 0.20 mm edges sit smaller than the stylus equator, causing cosine shank hits or slipped readings on fracture zones; probe two small pierced pilot holes or formed datum tabs instead, verifying point-cloud plane regression behavior against <a href="https://www.nist.gov/publications/testing-coordinate-measuring-system-software" rel="noopener noreferrer">NIST coordinate measuring software fitting benchmarks</a>.
+
+<div class="yt-lite-card" data-yt-id="Y9TEfh3gN9w" data-yt-title="Part Setup and Datum Qualifying Using a CMM (GD&amp;T Basics)">
+  <div class="yt-lite-thumb">
+    <img src="https://i.ytimg.com/vi/Y9TEfh3gN9w/hqdefault.jpg" alt="Video preview: Part Setup and Datum Qualifying using a CMM" width="480" height="360" loading="lazy" decoding="async" />
+    <button type="button" class="yt-lite-play" aria-label="Load video: Part Setup and Datum Qualifying using a CMM">&#9654; Load CMM Video</button>
+  </div>
+  <div class="yt-lite-meta">
+    <span class="yt-lite-kicker">Metrology Video Reference &middot; GD&amp;T Basics</span>
+    <strong>Part Setup and 3-2-1 Datum Qualifying Using a Bridge CMM</strong>
+    <small>Click to load privacy-enhanced youtube-nocookie.com player (deferred iframe)</small>
+  </div>
+</div>
 
 <div class="gdt-grid-scroll">
   <table>
@@ -141,4 +157,4 @@ Whenever combined CMM expanded uncertainty (U95) exceeds 10 percent of a tight f
 
 Save raw point clouds, datum target coordinates, and datum shift logs inside every dimensional report rather than printing pass-fail summaries alone. Sharing exact X-Y-Z deviation vectors lets tooling engineers identify whether a frame bow stems from die-pad spring pressure or progressive strip camber before cutting steel.
 
-
+When separating free-state twist from primary A-datum fixture warp, compare unweighted scanning rules in our <a href="/coplanarity-datum-selection-stamped-frames/">coplanarity datum selection study</a>.

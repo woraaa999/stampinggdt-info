@@ -1,0 +1,15 @@
+{
+  "chart_type": "bar",
+  "chart_title": "Effective K-Factor Shift: Air Forming vs Progressive Wipe & Heel Coining",
+  "article_title": "K-Factor Calibration in Wipe Bending vs Air Forming Progressive Dies",
+  "standard_ref": "Bending Mechanics / ASME Y14.5",
+  "og_metric": "K 0.34 -> 0.44 Coined Shift",
+  "x_label": "0.20 mm Stamped Alloy & Forming Method (0.15 mm IR)",
+  "y_label": "Measured K-Factor or Mean Flange Error (x0.1 mm)",
+  "x_values": ["C7521 Air Bend", "C7521 Wipe Bend", "C7521 Heel Coined", "SUS304 Wipe Bend", "SUS304 Heel Coined"],
+  "series": [
+    {"name": "Calibrated Neutral-Axis K-Factor", "values": [0.34, 0.39, 0.45, 0.37, 0.43]},
+    {"name": "Blank Error if 0.33 Assumed (mm x 10 per 4 Bends)", "values": [0.18, 0.64, 1.32, 0.48, 1.12]}
+  ],
+  "figcaption": "Measured K-factor progression from loose air forming (0.34) through 35% heel coining (0.45), illustrating cumulative flat-blank length error across four 90-degree shield walls if a generic 0.33 factor is left unmodified."
+}
