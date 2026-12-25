@@ -92,6 +92,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ 'src/static/icon-192.png': 'icon-192.png' });
   eleventyConfig.addPassthroughCopy({ 'src/static/icon-512.png': 'icon-512.png' });
   eleventyConfig.addPassthroughCopy({ 'src/static/robots.txt': 'robots.txt' });
+  eleventyConfig.addPassthroughCopy({ 'src/static/googlee12af632446b42d3.html': 'googlee12af632446b42d3.html' });
   eleventyConfig.addPassthroughCopy({ 'src/static/_headers': '_headers' });
   eleventyConfig.addPassthroughCopy({ 'src/static/css': 'css' });
   eleventyConfig.addPassthroughCopy({ 'src/static/js': 'js' });
