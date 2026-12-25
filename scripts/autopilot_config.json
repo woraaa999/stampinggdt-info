@@ -1,0 +1,100 @@
+{
+  "id": "stampinggdt",
+  "mode": "static",
+  "static_engine": "eleventy",
+  "domain": "stampinggdt.info",
+  "domain_scope": "Precision sheet-metal stamping GD&T and dimensional metrology: ASME Y14.5 true position & datums, optical CMM 3-2-1 alignment, K-factor & springback tolerances, burr/clearance mechanics, PPAP Cpk capability, and RoHS/REACH declarations.",
+  "content_dir": "src/articles",
+  "charts_data_dir": "data/charts",
+  "charts_out_dir": "src/static/charts",
+  "dist_dir": "_site",
+  "url_prefix": "/articles/",
+  "date_field": "pubDate",
+  "build_cmd": "npm run build",
+  "authors": [
+    "metrology-dfm-desk",
+    "tooling-process-desk",
+    "quality-compliance-desk"
+  ],
+  "categories": [
+    "Datum Metrology",
+    "Blanking Mechanics",
+    "Forming GD&T",
+    "PPAP & Compliance"
+  ],
+  "palette": [
+    "#0f766e",
+    "#111827",
+    "#b45309",
+    "#1d4ed8",
+    "#9f1239"
+  ],
+  "bg_axes": "#fafaf9",
+  "header_rgb": [
+    15,
+    118,
+    110
+  ],
+  "footer_rgb": [
+    17,
+    24,
+    39
+  ],
+  "table_wrap_class": "gdt-grid-scroll",
+  "scroll_hint_class": "gdt-swipe-cue",
+  "scroll_hint_text": "Drag table track horizontally for full datum columns.",
+  "yt_button_label": "Load CMM Video",
+  "yt_kicker": "Metrology Video Reference",
+  "tool_url": "/calculator/",
+  "allowed_domains": [
+    "asme.org",
+    "thefabricator.com",
+    "metalformingmagazine.com",
+    "nist.gov",
+    "itl.nist.gov",
+    "aiag.org",
+    "eur-lex.europa.eu",
+    "environment.ec.europa.eu",
+    "iso.org",
+    "store.astm.org"
+  ],
+  "peer_domains": [],
+  "fallback_standards": [
+    {
+      "code": "ASME Y14.5",
+      "title": "ASME Y14.5 — Dimensioning and Tolerancing",
+      "publisher": "ASME",
+      "url": "https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-tolerancing"
+    },
+    {
+      "code": "ASME Y14.5.1",
+      "title": "ASME Y14.5.1 — Mathematical Definition of Dimensioning and Tolerancing Principles",
+      "publisher": "ASME",
+      "url": "https://www.asme.org/codes-standards/find-codes-standards/y14-5-1-mathematical-definition-dimensioning-tolerancing-principles"
+    },
+    {
+      "code": "ASME Y14.43",
+      "title": "ASME Y14.43 — Dimensioning and Tolerancing Principles for Gages and Fixtures",
+      "publisher": "ASME",
+      "url": "https://www.asme.org/codes-standards/find-codes-standards/y14-43-dimensioning-tolerancing-principles-gages-fixtures"
+    },
+    {
+      "code": "NIST Process Capability",
+      "title": "NIST/SEMATECH Engineering Statistics Handbook — Process Capability (Cp, Cpk)",
+      "publisher": "NIST",
+      "url": "https://www.itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm"
+    },
+    {
+      "code": "NIST Gage Variability",
+      "title": "NIST/SEMATECH — Short-Term Variability and Repeatability Control",
+      "publisher": "NIST",
+      "url": "https://www.itl.nist.gov/div898/handbook/mpc/section2/mpc23.htm"
+    },
+    {
+      "code": "NIST Artifact Calibration",
+      "title": "NIST/SEMATECH — Metrology Artifact Calibration and Uncertainty",
+      "publisher": "NIST",
+      "url": "https://www.itl.nist.gov/div898/handbook/mpc/section3/mpc3.htm"
+    }
+  ]
+}
