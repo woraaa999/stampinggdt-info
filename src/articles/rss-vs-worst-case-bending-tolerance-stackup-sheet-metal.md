@@ -112,7 +112,7 @@ Always attach the spreadsheet stack loop, individual feature Cpk assumptions, an
 
 Not all stations in a bending stack-up contribute equally to final flange error. Angular springback of plus-or-minus 0.8 degrees on a 40 mm vertical leg projects 0.56 mm of lateral tip displacement, whereas the identical 0.8-degree variance on an 8 mm short tab creates only 0.11 mm shift.
 
-Multiply each contributor's tolerance by its exact geometric sensitivity derivative (partial derivative of loop output with respect to feature dimension) before squaring inside the RSS equation. Targeting tighter coining solely on long high-leverage bend legs cuts assembly variation dramatically at a fraction of blanket tolerance tightening costs.
+Multiply each contributor's tolerance by its exact geometric sensitivity derivative (partial derivative of loop output with respect to feature dimension) before squaring inside the RSS equation. Targeting tighter coining solely on long, high-sensitivity bend legs cuts assembly variation dramatically at a fraction of blanket tolerance tightening costs.
 
 ## Strip Width, Thickness Tolerance, and Neutral Axis Shift
 

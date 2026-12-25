@@ -44,39 +44,43 @@ citations:
     url: "https://www.iso.org/standard/66777.html"
 ---
 
-Static capability numbers taken solely from 30 clean T1 samples mislead volume buyers when a progressive stamping die enters multi-month production. Because blanking punches and wipe blocks abrade linearly over hundreds of thousands of coil strikes, SPC control charts must detect steady dimensional drift weeks before hard tolerance walls break.
-
-Structuring periodic subgroup sampling per <a href="https://www.iso.org/standard/57885.html" rel="noopener noreferrer">ISO 22514 statistical process capability frameworks</a> protects automated SMT yields and keeps critical shielding features safely past `Cpk >= 1.67`.
+Static capability numbers taken solely from 30 clean T1 samples mislead volume buyers once a progressive stamping die enters multi-month production. Blanking punches and wipe blocks abrade linearly over hundreds of thousands of coil strikes, so SPC control charts must detect steady dimensional drift weeks before hard tolerance walls break. Structuring periodic subgroup sampling per <a href="https://www.iso.org/standard/57885.html" rel="noopener noreferrer">ISO 22514 statistical process capability frameworks</a> protects automated SMT yields and keeps critical shielding features safely past `Cpk >= 1.67`.
 
 ## Progressive Tooling Wear Signatures & SPC Intervention Triggers
 
 | Monitored Stamped Feature | Primary Mechanical Drift Driver | Recommended Subgroup Cadence | Alert Trend / Action Limit | Preventative Die Intervention |
 | --- | --- | --- | --- | --- |
-| Overall External Frame Width | Wipe block face abrasion / springback | 5 pcs / 25,000 strokes + coil swap | 7 consecutive points rising toward USL | Adjust wipe shim / verify incoming HV |
-| Snap Cover Rim Interference Fit | Emboss dimple nose flattening | 5 pcs / 20,000 strokes | Mean shift &gt; 0.015 mm | Polish or swap modular dimple insert |
-| Ground Foot Coplanarity (<=0.05 mm) | Strip feed pitch slip / slug buildup | 5 pcs / 15,000 strokes (2.5D CMM) | Individual reading &gt; 0.042 mm | Clear die slug chutes, inspect coining block |
-| Pierced Vent &amp; Slot Diameters | Blanking punch corner radius erosion | Pin/optical gauge / 50k hits | Hole shrinkage &gt; 0.015 mm / burr spike | Surface-grind 0.15 mm off punch face |
+| Overall External Frame Width (12.00 ±0.10 mm) | Wipe block face abrasion / springback | 5 pcs / 25,000 strokes + coil swap | 7 consecutive points rising toward USL; mean shift > 0.020 mm | Adjust wipe shim / verify incoming HV |
+| Snap Cover Rim Interference Fit (0.35 +0.05/−0.00 mm) | Emboss dimple nose flattening | 5 pcs / 20,000 strokes | Mean shift > 0.015 mm; range R > 0.030 mm | Polish or swap modular dimple insert |
+| Ground Foot Coplanarity (≤ 0.05 mm) | Strip feed pitch slip / slug buildup | 5 pcs / 15,000 strokes (2.5D CMM) | Individual reading > 0.042 mm (84% of tolerance) | Clear die slug chutes, inspect coining block |
+| Pierced Vent & Slot Diameters (Ø2.50 ±0.05 mm) | Blanking punch corner radius erosion | Pin/optical gauge / 50k hits | Hole shrinkage > 0.015 mm / burr spike > 12% of t | Surface-grind 0.15 mm off punch face |
 
-## Interpreting Mean Drift vs. Range Stability on X-Bar/R Charts
-
-Notice carefully on continuous press lines that the Range (`R`) chart frequently stays flat and well inside upper control boundaries while the Mean (`X-bar`) chart climbs monotonically toward one tolerance side. That signature proves strip thickness and press shut height remain stable—only cutting edge clearance and wipe wear are progressing cleanly.
-
-Evaluate batch PPM defect forecasts cleanly with our interactive <a href="/calculator/">GD&T stack-up & Cpk calculator</a> and review baseline <a href="/articles/ppap-level-3-dimensional-results-capability-cpk-1-67-target/">PPAP Level 3 dimensional validation protocols</a>.
+The 0.042 mm coplanarity trigger is not arbitrary. On a 0.20 mm thick nickel-silver shield, a 0.042 mm foot lift produces a 12° effective tilt across a 0.20 mm gap—enough to open a 0.8 mm solder-paste stencil aperture bridge during reflow and create a non-wetting corner that passes AOI but fails ICT continuity. Burr height above 12–15% of material thickness (0.024–0.030 mm on 0.20 mm stock) is the earlier warning: burr flare grows roughly 3–4 µm per 10k hits once punch edge radius exceeds 15 µm, so optical burr tracking buys 40k–60k strokes of reaction time before hole diameter itself drifts out.
 
 <figure class="gdt-plate">
   <img src="/charts/gdt-pin-gauge-punch-wear-macro.webp" alt="Row of mirror-polished steel go/no-go pin gauges aligned beside clean circular holes in a brushed sheet-metal strip" width="1280" height="720" loading="lazy" decoding="async" />
   <figcaption>Go/no-go hardened steel pin gauges tracking blanking punch edge erosion across consecutive 50k-hit press runs.</figcaption>
 </figure>
 
-## Coordinating Coil Lot Changeovers With Statistical Tracking
+## Why Does the X-Bar Chart Climb While the R Chart Stays Flat?
 
-### Separating Metallurgy Noise From Carbide Die Erosion
+That split signature is the single most diagnostic pattern on a progressive press. When the Range chart holds steady inside its upper control limit—say R-bar = 0.018 mm with UCL_R = 0.038 mm—strip thickness variation and press shut-height repeatability are intact. A monotonically rising X-bar chart with flat R proves the drift is a tool geometry effect: punch-to-die clearance opening, wipe face wear, or dimple nose flattening. The process mean walks toward one tolerance wall while within-subgroup scatter stays tight, which is exactly why a high short-term Ppk measured at T1 can collapse below Cpk 1.33 mid-coil.
 
-Changing raw strip rolls mid-production shifts Vickers microhardness easily by `10 to 15 HV`, flexing 90-degree wipe springback immediately by half a degree. Annotate every new master spool ID directly onto press-side SPC logs so operators inspect five first-off pieces immediately before resuming full press strokes under <a href="https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-tolerancing" rel="noopener noreferrer">ASME geometric inspection rules</a> and <a href="https://www.iso.org/standard/66777.html" rel="noopener noreferrer">ISO tolerances</a>.
+Work the numbers. Frame width 12.00 ±0.10 mm, σ_within = 0.012 mm. At T1, mean = 12.000 mm: Cpk = (0.10 − 0.00) / (3 × 0.012) = 2.78. After 400k hits, mean drifts to 12.062 mm with the same σ: Cpk = (0.10 − 0.062) / 0.036 = 1.06—below the 1.33 floor, with zero change in the R chart. At 0.008 mm drift per 25k strokes, the mean crosses the Cpk = 1.67 boundary (0.10 − 3 × 1.67 × 0.012 = 0.040 mm offset) at roughly 125k hits. That is the resharpening window, not the tolerance wall.
+
+Western Electric trend rules catch this early: 7 consecutive subgroup means rising, or 2 of 3 consecutive points beyond 2σ from centerline. Apply both to X-bar only—applying them to R generates false alarms from coil-to-coil hardness noise.
+
+Evaluate batch PPM defect forecasts with our interactive <a href="/calculator/">GD&T stack-up & Cpk calculator</a> and review baseline <a href="/articles/ppap-level-3-dimensional-results-capability-cpk-1-67-target/">PPAP Level 3 dimensional validation protocols</a>.
+
+## How Should a Coil Changeover SPC Rule Reset the Subgroup Clock?
+
+Never let a coil splice hide inside an averaged daily batch dump. Incoming strip hardness shifts of 10–15 HV change 90° wipe springback by roughly 0.4–0.6° on a 0.20 mm leg—about 0.0014–0.0021 mm of leg position per degree—which lands directly in the X-bar mean. Log every master spool ID on the press-side SPC sheet, pull a fresh 5-piece subgroup immediately after each splice or lot changeover, and hold those five readings as a separate short-run subgroup before resuming the 25k-hit cadence. Inspect first-off geometry under <a href="https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-tolerancing" rel="noopener noreferrer">ASME geometric inspection rules</a> and <a href="https://www.iso.org/standard/66777.html" rel="noopener noreferrer">ISO tolerances</a> before releasing full stroke rate.
+
+The coil changeover SPC rule has a second job: it separates metallurgy noise from carbide die erosion. If the mean jumps at a splice and then stays flat, the cause is strip hardness. If the mean keeps climbing across three consecutive coils with no splice event, the cause is tool wear and the die maintenance clock is running.
 
 ## Four Rules for Reliable High-Speed Tooling Capability
 
-1. **Aim progressive die initial centering slightly away from wear direction:** Center hole punches intentionally near upper-tolerance bounds (+0.01 mm) so punch wear extends life cleanly across nominal.
-2. **Pull SPC checks directly after un-repaired coil splices:** Never bury initial startup variation inside averaged daily batch dumps.
-3. **Track sheared burr growth optically alongside hole size:** Burr flare precedes sharp dimensional failure cleanly by tens of thousands of hits.
-4. **Resharpen tungsten-carbide inserts on fixed hit counters:** Prevent microchipping cascades across thin sheet walls.
+1. **Bias initial punch centering against the wear direction.** Set hole punches near the upper tolerance bound (+0.01 mm on a ±0.05 mm feature) so erosion walks the mean back through nominal instead of straight into the lower wall.
+2. **Pull SPC checks directly after un-repaired coil splices.** Startup variation buried in daily averages masks the hardness step that drives springback scatter.
+3. **Track sheared burr growth optically alongside hole size.** Burr flare precedes dimensional failure by 40k–60k hits and is the cheapest leading indicator on the floor.
+4. **Resharpen tungsten-carbide inserts on fixed hit counters.** Schedule at 70% consumed tolerance drift or 12–15% burr height—whichever comes first—to prevent microchipping cascades across thin sheet walls.

@@ -44,9 +44,9 @@ citations:
     url: "https://www.astm.org/b0122_b0122m-16r22.html"
 ---
 
-When CAD assemblies flatten folded four-wall shields using generic software sheet-metal defaults (`K = 0.50` or `K = 0.33`), first-article pressed housings consistently measure oversize or undersize across snapped perimeter flanges. Pairing empirical `K-factor` calibration with strict blanking burr side control ensures finished parts hold clean `&plusmn;0.10 mm` (and tightened `&plusmn;0.05 mm` critical cavity) dimensional envelopes.
+When CAD assemblies flatten folded four-wall shields using generic software sheet-metal defaults (`K = 0.50` or `K = 0.33`), first-article pressed housings consistently measure oversize or undersize across snapped perimeter flanges. Pairing empirical **sheet metal k factor** calibration with strict blanking burr side control keeps finished parts inside `&plusmn;0.10 mm` general envelopes and `&plusmn;0.05 mm` critical cavity zones.
 
-Validating neutral-axis bend allowance alongside <a href="https://www.iso.org/standard/7748.html" rel="noopener noreferrer">ISO 2768 tolerance tables</a> and <a href="https://www.astm.org/b0122_b0122m-16r22.html" rel="noopener noreferrer">alloy strip ductility behavior</a> keeps progressive tools on target on T1 press hits.
+Validating neutral-axis bend allowance alongside <a href="https://www.iso.org/standard/7748.html" rel="noopener noreferrer">ISO 2768 tolerance tables</a> and <a href="https://www.astm.org/b0122_b0122m-16r22.html" rel="noopener noreferrer">alloy strip ductility behavior</a> keeps progressive tools on target from the first T1 press hit.
 
 ## Thin-Gauge K-Factor & Burr Orientation Impact Table
 
@@ -59,7 +59,18 @@ Validating neutral-axis bend allowance alongside <a href="https://www.iso.org/st
 
 ## Mechanics of Neutral Axis Shift in Thin Strip Bends
 
-During 90-degree sheet bending, inner radius metal fibers compress while outer surface grains stretch axially. Because compressive work hardens slightly faster than outer radial thinning in thin `0.15–0.30 mm` strips, the unstretched neutral axis drifts inward away from mid-thickness (`0.50t`) toward `0.38t–0.44t` depending on punch radius ratio.
+During 90-degree sheet bending, inner radius fibers compress while outer surface grains stretch axially. Because compressive work hardening outpaces outer radial thinning in `0.15–0.30 mm` strips, the unstretched neutral axis drifts inward from mid-thickness (`0.50t`) toward `0.38t–0.44t`, tracking the punch radius ratio.
+
+The **sheet metal k factor formula** governing flat length is:
+
+`BA = &theta; &times; (R + K &times; t)` with `&theta;` in radians, `R` the inside bend radius, and `t` the stock thickness.
+
+Worked example on 0.20 mm C7521 at `R = 0.16 mm`, 90&deg; fold (`&theta; = 1.5708 rad`):
+
+- At `K = 0.33`: `BA = 1.5708 &times; (0.16 + 0.066) = 0.355 mm`
+- At `K = 0.43`: `BA = 1.5708 &times; (0.16 + 0.086) = 0.386 mm`
+
+That 0.031 mm delta per corner compounds across four consecutive walls to roughly 0.12 mm of flat-pattern error—enough to push a snap-fit lid past its `&plusmn;0.10 mm` BOM envelope before any press variation enters the stack. The same arithmetic drives **bend allowance thin gauge strip** tooling: a 0.10 K shift on 0.30 mm SUS304 moves each fold by ~0.047 mm, and two folds consume ~0.094 mm of the profile budget. On a 0.15 mm SPTE shield with four walls, the accumulated error reaches ~0.09 mm, which is why toolmakers calibrate K on the actual die rather than trusting a CAD library default.
 
 Calculate exact additive profile tolerances interactively using our <a href="/calculator/">GD&T tolerance stack-up tool</a> and compare statistical versus worst-case limits in our <a href="/articles/rss-vs-worst-case-bending-tolerance-stackup-sheet-metal/">tolerance stack-up guide</a>.
 
@@ -75,6 +86,20 @@ Calculate exact additive profile tolerances interactively using our <a href="/ca
 Every blanking strike pulls top metal cleanly (`rollover`), shears middle thickness (`burnish`), and leaves micro-cracked rough fracture tears (`burr`) on the die exit side. Folding a sharp tab with that micro-cracked burr oriented outward forces stretched tensile strain straight across sharp stress-riser tears per <a href="https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-tolerancing" rel="noopener noreferrer">ASME GD&T profile verification</a>.
 
 Always specify progressive strip piercing direction cleanly so blanked burrs land inside the cavity compression surface—keeping outer corner contours smooth and minimizing <a href="https://www.iso.org/standard/66777.html" rel="noopener noreferrer">surface profile waviness</a>.
+
+### Burr-In vs Burr-Out: Two Failure Modes on the Shop Floor
+
+**Burr-in (compression side).** The rough fracture zone sits inside the bend radius where fibers shorten. Cracks close under compression instead of opening. On 0.20 mm C7701 1/2H at `R = 0.24 mm`, burr-in folds survive 180&deg; flatten tests without visible splitting at the heel. This is the default for EMI shield corners and spring-clip heels.
+
+**Burr-out (tension side).** The micro-cracked fracture zone lands on the outer stretched fiber. Tensile strain of 15–25% on a tight `R/t = 0.8` corner opens those tears into a visible split, typically 0.03–0.08 mm deep, running along the bend line. The part may pass first-article dimensional checks and then fail during assembly shock or thermal cycling when the crack propagates. On C7701 1/2H, burr-out at `R/t < 1.0` is a reject condition, not a rework candidate.
+
+**Burr height thresholds.** Punch-to-die clearance above ~10% of stock thickness per side draws ductile nickel-silver into stringy burrs exceeding 0.025 mm. Those burrs interfere with EIA-481 tape pockets and pierce cover tape during pick-and-place. Hold clearance at 6–8% per side to keep burr height under 0.020 mm on C7521 and SPTE.
+
+**False-pass trap.** A CMM profile check on a burr-out corner measures the nominal contour correctly because the crack is sub-surface and closed at rest. Only a 10&times; optical check at the bend heel, or a 180&deg; flatten test, exposes it. Add both to the first-article inspection plan.
+
+## Can Bottom Coining Stabilize K-Factor Drift on Thin Shields?
+
+Yes, with limits. A coining station at bottom dead center thins the corner metal slightly and forces the neutral axis into a repeatable position, holding K-factor movement within `&plusmn;0.02 mm` across a production run. The trade is a 3–5% local thickness reduction at the bend heel, which lowers fatigue life on spring tabs. Reserve coining for fixed-geometry shield walls and snap-fit ledges where dimensional repeatability outranks flex endurance. On 0.15 mm SPTE, coining also flattens the inside radius to near-zero, so verify the outer profile against the `&plusmn;0.05 mm` cavity tolerance before releasing the die.
 
 ## Four DFM Rules Before Releasing Thin-Gauge Flat Patterns
 

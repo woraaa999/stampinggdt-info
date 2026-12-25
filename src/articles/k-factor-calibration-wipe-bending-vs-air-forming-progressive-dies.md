@@ -43,6 +43,8 @@ Every mechanical CAD sheet-metal module asks for a flat-pattern K-factor—typic
 
 As explained in <a href="https://www.thefabricator.com/thefabricator/article/bending/calculating-k-factors-for-the-press-brake" rel="noopener noreferrer">press-brake neutral-axis K-factor derivations</a>, loose air forming concentrates compression smoothly inside a generous punch nose, letting the neutral fiber drift toward 0.34t. Progressive shield and bracket tools rarely form gently in open V-channels; constrained wiper pads drag material taut around tight 0.5t to 1.0t radii and often strike the inner root directly with a coining heel.
 
+The gap between a CAD default and shop reality is not cosmetic. On a 0.20 mm half-hard strip bent at R = 0.15 mm (R/t = 0.75), the bend allowance formula BA = θ·(R + K·t) with θ = π/2 gives 0.342 mm at K = 0.34 and 0.377 mm at K = 0.45—a 0.035 mm delta per corner. Multiply by four walls in a shield frame and the developed perimeter moves 0.132 mm. That is more than half the 0.20 mm wall gauge, and it lands directly on corner seam gaps, solder-tab pitch, and lid fit.
+
 <div class="gdt-grid-scroll">
   <table>
     <caption>Empirical K-Factor Calibration Matrix (0.20 mm Half-Hard Strip, Inside Radius = 0.15 mm)</caption>
@@ -100,7 +102,17 @@ As explained in <a href="https://www.thefabricator.com/thefabricator/article/ben
 
 In a high-speed wipe-bend station covered under <a href="https://www.thefabricator.com/thefabricator/article/bending/die-science-metal-bending-basics-on-the-stamping-press-part-ii" rel="noopener noreferrer">metal bending mechanics on the stamping press</a>, spring-loaded pressure pads clamp the flange roof tightly while a wiping punch sweeps vertically down past a small die clearance gap. Even modest pad drag applies tensile longitudinal pull across the bent corner, stretching the developed length outward.
 
-Adding a bottoming or heel coining blow squeezes metal thickness directly inside the bend corner root by 25 percent to 35 percent. By conservation of incompressible plastic volume, squeezing thickness locally extrudes extra length radially into both adjacent legs—pushing effective K-factor up toward 0.43 to 0.45 while simultaneously stabilizing <a href="https://www.thefabricator.com/thefabricator/article/bending/r-d-update-springback-in-stamping-part-i" rel="noopener noreferrer">coil springback dispersion in stamping</a>.
+Pad force is the hidden variable. A 12 kN pad load on a 0.20 mm × 25 mm strip section produces roughly 2.4 MPa of surface-normal clamping, and with a friction coefficient near 0.15 the tangential drag reaches 0.36 MPa—enough to pull the neutral axis outward from 0.34t to 0.39t before the punch even bottoms. Run the same station at half press speed and the friction coefficient climbs, which is why slow manual tryouts read short.
+
+Adding a bottoming or heel coining blow squeezes metal thickness directly inside the bend corner root by 25 percent to 35 percent. By conservation of incompressible plastic volume, squeezing thickness locally extrudes extra length radially into both adjacent legs—pushing effective K-factor up toward 0.43 to 0.45 while simultaneously stabilizing <a href="https://www.thefabricator.com/thefabricator/article/bending/r-d-update-springback-in-stamping-part-i" rel="noopener noreferrer">coil springback dispersion in stamping</a>. A 30 percent thickness reduction at the root on a 0.20 mm wall releases 0.06 mm of displaced metal per unit bend length; that metal has nowhere to go but into the legs, and the flat pattern must be cut shorter to compensate.
+
+## Which K-Factor Formula Should the Tryout Sheet Use?
+
+Use the standard neutral-axis relation K = (BA/θ − R)/t, solved backward from measured geometry rather than forward from a chart. The <a href="/calculator/">stack-up calculator</a> accepts measured BA directly, so the tryout sheet only needs two numbers per bend: the arc length consumed by the corner and the inside radius.
+
+Worked example on a coined C7521 shield wall: blank length 41.20 mm, two straight legs measured 20.05 mm and 20.10 mm on the optical CMM, leaving BA = 1.05 mm for two 90-degree corners. Per corner BA = 0.525 mm, θ = 1.5708 rad, R = 0.15 mm, t = 0.20 mm. Then K = (0.525/1.5708 − 0.15)/0.20 = (0.3342 − 0.15)/0.20 = 0.42. That single back-calculation replaces a week of arguing over a sheet metal k factor chart.
+
+Watch for the classic false-pass: measuring flange height from the outside of the bend rather than from the tangent point folds radius growth into the leg length, and the solved K drifts low by 0.03 to 0.05. Datum the CMM to the primary plane per our <a href="/articles/cmm-datum-alignment-3-2-1-thin-wall-stamped-shield-frames/">CMM thin-wall datum alignment guide</a> before touching the K-factor math.
 
 ## Five-Step Empirical Tryout Routine Before Hardening Punches
 
@@ -109,5 +121,7 @@ Adding a bottoming or heel coining blow squeezes metal thickness directly inside
 3. **Measure inside flange lengths against primary plane datums on optical CMM:** Follow our <a href="/articles/cmm-datum-alignment-3-2-1-thin-wall-stamped-shield-frames/">CMM thin-wall datum alignment guide</a> and <a href="/calculator/">stack-up calculator</a> to separate bend elongation from raw blank cut variance.
 4. **Solve measured K-factor directly from flat-blank minus straight leg sum:** Back-insert the actual empirical Bend Allowance into the production trim wire file.
 5. **Re-verify capability across two mill heats after locking punch profiles:** Ensure developed flange dimensions center inside nominal tolerances leaving full <a href="/articles/ppap-level-3-dimensional-results-capability-cpk-1-67-target/">PPAP Cpk 1.67 headroom</a> before releasing carbide inserts to nitriding or PVD coating.
+
+Reject the tryout if the ten-strip flange spread exceeds 0.04 mm or if the solved K-factor moves more than 0.02 between heats. Both signals mean the pad force or coining depth is not repeating, and no amount of blank-length trimming will hold Cpk.
 
 <p>Once flat-pattern K-factors are locked on T1 tryouts, monitor bend angle centering with <a href="/process-capability-cpk-stamping-critical-features/">Cpk statistical capability targets</a> and check punch clearance trends via our <a href="/articles/sheared-edge-rollover-fracture-die-clearance-thin-strip/">die clearance edge rollover guide</a>.</p>
