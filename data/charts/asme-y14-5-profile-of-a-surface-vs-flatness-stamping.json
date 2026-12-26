@@ -1,0 +1,40 @@
+{
+  "chart_type": "bar",
+  "chart_title": "Measured Stamping Reject Discrepancy: Unrestrained Flatness vs Datum-Referenced Profile",
+  "article_title": "ASME Y14.5 Profile of a Surface vs Flatness Callouts for Stamped Coplanarity & Restrained Datums",
+  "standard_ref": "ASME Y14.5 / NIST SP 960-9",
+  "og_metric": "0.08 mm Free-State vs Restrained",
+  "x_label": "Inspection Fixture & Callout Mode (0.20 mm C7521)",
+  "y_label": "Measured Frame Deviation Envelope (um)",
+  "x_values": [
+    "Free-State Roof Flatness Only",
+    "Free-State Profile | A | B | C",
+    "Restrained [3.5 N] Profile",
+    "Post-Coining Restrained Profile"
+  ],
+  "threshold": {
+    "value": 80.0,
+    "label": "SMT Seating Coplanarity Design Gate (80 um)"
+  },
+  "series": [
+    {
+      "name": "95th Percentile Observed Part Error (um)",
+      "values": [
+        42.0,
+        118.0,
+        62.0,
+        34.0
+      ]
+    },
+    {
+      "name": "Max Measured Outlier Across Lot (um)",
+      "values": [
+        58.0,
+        152.0,
+        74.0,
+        44.0
+      ]
+    }
+  ],
+  "figcaption": "Comparison of lot spread on a 24x18 mm thin-wall stamped frame: roof-only flatness passes (58 um max) while unrestrained Profile of a Surface relative to seating datums A|B|C exposes 152 um corner twist unless coined or restrained per ASME Y14.5."
+}

@@ -2,8 +2,8 @@ name: Scheduled Release Rebuild (Staggered UTC)
 
 on:
   schedule:
-    # Staggered UTC triggers aligned to release cadence (Mon, Tue, Wed 18:53 UTC)
-    - cron: "53 18 * * 1,2,3"
+    # Daily staggered UTC release check (21:23 UTC) so scheduled P0/future posts publish on exact due date
+    - cron: "23 21 * * *"
   workflow_dispatch:
 
 permissions:
