@@ -1,0 +1,49 @@
+{
+  "chart_type": "line",
+  "chart_title": "Lid Snap Detent Interference Force (N) Across Frame Wall Profile Band",
+  "article_title": "Unilateral Profile Tolerance for Two-Piece Lid Detent Fit",
+  "standard_ref": "ASME Y14.5-2018 (U)",
+  "og_metric": "Zero 0402 Courtyard Clash",
+  "x_label": "Frame Wall Deviation from Nominal (mm)",
+  "y_label": "Lid Retention Force per Pair (N)",
+  "x_values": [
+    -0.08,
+    -0.06,
+    -0.04,
+    -0.02,
+    0.0,
+    0.02,
+    0.05
+  ],
+  "threshold": {
+    "value": 3.0,
+    "label": "Vibration Retention Floor (3.0 N)"
+  },
+  "series": [
+    {
+      "name": "Symmetric +/-0.05 mm Profile (Over-Stressed +0.05)",
+      "values": [
+        1.8,
+        2.5,
+        3.2,
+        3.9,
+        4.7,
+        5.5,
+        6.8
+      ]
+    },
+    {
+      "name": "Unilateral +0.02 / -0.08 (U) Tuned Frame",
+      "values": [
+        2.9,
+        3.3,
+        3.8,
+        4.2,
+        4.6,
+        5.0,
+        5.4
+      ],
+      "dashed": true
+    }
+  ]
+}

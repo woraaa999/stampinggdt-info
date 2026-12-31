@@ -2,8 +2,8 @@
 title: "Applying Least Material Condition (LMC) vs MMC to Protect Edge-to-Slot Margins in Stamping"
 seoTitle: "LMC vs MMC for Stamped Slot Edge Margins"
 description: "How LMC vs MMC true position callouts control minimum remaining web around pierced slots in 0.20 mm stock, with bonus tolerance math and die-safety gates."
-pubDate: 2027-02-03T09:53:41Z
-updatedDate: 2027-02-03T09:53:41Z
+pubDate: 2027-02-24T09:53:41Z
+updatedDate: 2027-02-24T09:53:41Z
 authorId: "tooling-process-desk"
 category: "Blanking Mechanics"
 standardRef: "ASME Y14.5-2018"

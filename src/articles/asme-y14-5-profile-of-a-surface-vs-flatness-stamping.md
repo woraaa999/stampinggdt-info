@@ -2,8 +2,8 @@
 title: "ASME Y14.5 Profile of a Surface vs Flatness Callouts for Stamped Coplanarity & Restrained Datums"
 seoTitle: "Profile of a Surface vs Flatness: ASME Y14.5 Stamping"
 description: "ASME Y14.5 profile of a surface vs flatness for stamped coplanarity: free-state F modifier, bilateral zones, restrained datum clamping, and 80 µm SMT seating gates."
-pubDate: 2027-01-22T16:17:52Z
-updatedDate: 2027-01-22T16:17:52Z
+pubDate: 2027-02-13T16:17:52Z
+updatedDate: 2027-02-13T16:17:52Z
 authorId: "metrology-dfm-desk"
 category: "Datum Metrology"
 standardRef: "ASME Y14.5-2018 / NIST SP 960-9"

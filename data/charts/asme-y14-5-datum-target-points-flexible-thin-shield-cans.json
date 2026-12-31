@@ -1,0 +1,39 @@
+{
+  "chart_type": "bar",
+  "chart_title": "Apparent Foot Coplanarity (mm): Free-State Optical vs. Restrained Fixture",
+  "article_title": "Datum Targets & Restraint Rules for Non-Rigid EMI Shields",
+  "standard_ref": "ASME Y14.5-2018",
+  "og_metric": "0.048 mm Masked Bow Error",
+  "x_label": "0.20 mm Shield Lot (28 x 24 mm Frame)",
+  "y_label": "Measured Maximum Corner Lift (mm)",
+  "x_values": [
+    "Nominal Coined",
+    "Light Edge Camber",
+    "Twisted Strip",
+    "Dented Leg"
+  ],
+  "threshold": {
+    "value": 0.05,
+    "label": "Industrial SMT Unweighted Limit (0.05 mm)"
+  },
+  "series": [
+    {
+      "name": "Free-State 2.5D Optical CMM (Unweighted)",
+      "values": [
+        0.028,
+        0.058,
+        0.089,
+        0.064
+      ]
+    },
+    {
+      "name": "Restrained Touch-Probe Fixture (1.8 N Clamp)",
+      "values": [
+        0.022,
+        0.031,
+        0.041,
+        0.033
+      ]
+    }
+  ]
+}

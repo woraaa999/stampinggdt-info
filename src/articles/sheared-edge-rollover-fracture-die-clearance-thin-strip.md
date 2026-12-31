@@ -2,8 +2,8 @@
 title: "Die Clearance Percentage vs Edge Rollover and Burr on Thin Strip"
 seoTitle: "Die Clearance vs Edge Rollover & Burr on Thin Strip"
 description: "Controlling punch-to-die clearance (4% to 12% per side) on 0.15 to 0.40 mm strip to balance burnish land, edge rollover, and burr height under 25 um."
-pubDate: 2027-01-13T11:44:00Z
-updatedDate: 2027-01-13T11:44:00Z
+pubDate: 2027-01-27T11:44:15Z
+updatedDate: 2027-01-27T11:44:15Z
 authorId: "tooling-process-desk"
 category: "Blanking Mechanics"
 standardRef: "ASME Y14.5 / Die Mechanics"

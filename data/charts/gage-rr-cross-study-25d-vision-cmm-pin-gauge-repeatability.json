@@ -1,0 +1,39 @@
+{
+  "chart_type": "bar",
+  "chart_title": "Gage %GRR Variance Decomposition Across 0.05 mm Coplanarity Tolerance",
+  "article_title": "Gage R&R: 2.5D Optical CMM vs. Feeler Gauge Coplanarity",
+  "standard_ref": "AIAG MSA 4th Ed",
+  "og_metric": "6.2% GRR (Vision) vs 28.4%",
+  "x_label": "Inspection Method (10 Parts x 3 Ops x 3 Trials)",
+  "y_label": "% Tolerance Study Variation (%GRR)",
+  "x_values": [
+    "Manual Feeler Gauge",
+    "Dial Drop Indicator",
+    "Laser Line Confocal",
+    "2.5D Telecentric Z-Focus"
+  ],
+  "threshold": {
+    "value": 10.0,
+    "label": "AIAG Acceptable MSA Gate (10% GRR)"
+  },
+  "series": [
+    {
+      "name": "Total %GRR (% of 0.05 mm Tol)",
+      "values": [
+        28.4,
+        16.8,
+        7.4,
+        6.2
+      ]
+    },
+    {
+      "name": "Operator Reproducibility Share (%)",
+      "values": [
+        21.6,
+        11.2,
+        1.9,
+        1.4
+      ]
+    }
+  ]
+}

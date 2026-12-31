@@ -1,0 +1,30 @@
+{
+  "chart_type": "bar",
+  "chart_title": "Escape Probability (%) of Tool-Wear Drift by FAI Sample Strategy",
+  "article_title": "FAI Balloon Indexing & Sample Rules for Stamping Dies",
+  "standard_ref": "AIAG PPAP / AS9102",
+  "og_metric": "Cavity-Split n=5 Catches 98%",
+  "x_label": "Die Qualification Sampling Plan (2-Cavity Progressive Tool)",
+  "y_label": "Undetected Cavity Drift Risk (%)",
+  "x_values": [
+    "n=1 Any Part",
+    "n=3 Same Strip",
+    "n=5 Cavity-A Only",
+    "n=5 Per Cavity (10 Total)"
+  ],
+  "threshold": {
+    "value": 5.0,
+    "label": "Max Release Escape Target (5%)"
+  },
+  "series": [
+    {
+      "name": "Coplanarity / Punch-Shift Escape Risk (%)",
+      "values": [
+        42.0,
+        26.5,
+        31.0,
+        2.2
+      ]
+    }
+  ]
+}

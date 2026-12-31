@@ -2,8 +2,8 @@
 title: "ISO 2768-1 & -2 (fH vs mK) Tolerance Tables for Thin Stamped Sheet Metal Drawings"
 seoTitle: "ISO 2768 mK vs fH Sheet Metal Tolerance Tables"
 description: "ISO 2768-1 linear/angular and ISO 2768-2 flatness/perpendicularity tables for thin stamped sheet metal, with fH vs mK tradeoffs and non-rigid caveats."
-pubDate: 2027-01-18T13:23:48Z
-updatedDate: 2027-01-18T13:23:48Z
+pubDate: 2027-02-05T13:23:48Z
+updatedDate: 2027-02-05T13:23:48Z
 authorId: "metrology-dfm-desk"
 category: "Forming GD&T"
 standardRef: "ISO 2768-1:1989 / ISO 2768-2:1989"

@@ -2,8 +2,8 @@
 title: "K-Factor Calibration in Wipe Bending vs Air Forming Progressive Dies"
 seoTitle: "K-Factor Calibration in Wipe vs Air Stamping Dies"
 description: "Why textbook 0.33 air-bend K-factors fail in coined progressive wipe dies, with calibrated neutral-axis tables across C7521, SPTE, and SUS304 thin strip."
-pubDate: 2027-01-27T15:07:00Z
-updatedDate: 2027-01-27T15:07:00Z
+pubDate: 2027-02-18T15:07:52Z
+updatedDate: 2027-02-18T15:07:52Z
 authorId: "metrology-dfm-desk"
 category: "Progressive Tooling"
 standardRef: "Bending Mechanics / ASME Y14.5"
